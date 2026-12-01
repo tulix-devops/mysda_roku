@@ -17,15 +17,18 @@ sub init()
     m.body.font = ScFont(m.t.fSemi, 27)
     m.body.color = m.t.cText2
     m.body.lineSpacing = 10
-    m.joinCard = m.top.findNode("joinCard")
-    m.giveCard = m.top.findNode("giveCard")
-    ScQrCardsFill(m.joinCard, m.giveCard)
+    m.qrRow = m.top.findNode("qrRow")
 
     m.pills = []
     m.actions = []
     m.btnIndex = 0
     m.top.observeField("focusedChild", "onFocusChild")
     m.global.observeField("sessionVersion", "draw")
+    ' Help and the subscribe words read the site settings.
+    m.global.observeField("siteSettings", "draw")
+    ' The QR cards: drawn when the page shows, and again if the list lands
+    ' while it is up (no pictures load for a hidden page).
+    m.global.observeField("accountQrs", "onQrs")
     draw()
 end sub
 
@@ -33,8 +36,7 @@ sub onActive()
     if m.top.active
         draw()
         buildWall()
-        ' The codes are made the first time the page shows, not at boot.
-        ScQrCardsArm(m.joinCard, m.giveCard)
+        ScAccountQrsDraw(m.qrRow)
         ' Signed in with access unknown: ask, so the screen can say.
         if m.global.viewerSignedIn and m.global.catchupAccess = "" then m.global.checkAccess = m.global.checkAccess + 1
     end if
@@ -43,21 +45,26 @@ end sub
 sub draw()
     signedIn = m.global.viewerSignedIn
     if signedIn
+        ' The name alone when there is one (the heading already says logged
+        ' in), and the status FIRST: the body holds two lines on the device,
+        ' so a long name or email may only ever cut the "as ..." part, never
+        ' the status (review N8).
         who = m.global.viewerEmail
-        if m.global.viewerName <> "" then who = m.global.viewerName + " (" + m.global.viewerEmail + ")"
+        if m.global.viewerName <> "" then who = m.global.viewerName
         m.heading.text = "You're logged in"
         access = m.global.catchupAccess
         status = "Catch-up is checked the first time you play a recording."
         if access = "yes" then status = "Catch-up is on this account: 21 days of every channel."
-        if access = "no" then status = "Catch-up isn't on this account yet: subscribe or donate with a code below."
-        m.body.text = "Logged in as " + who + ". " + status
-        labels = ["Watch catch-up", "Log out"]
-        m.actions = ["catchup", "logout"]
+        if access = "no" then status = "No catch-up on this account yet: subscribe at " + ScAppHostText() + ScQrHint(" or scan a code below") + "."
+        m.body.text = status + " Logged in as " + who + "."
+        labels = ["Watch catch-up", "Log out", "Help"]
+        m.actions = ["catchup", "logout", "help"]
     else
         m.heading.text = "Never miss a programme again"
-        m.body.text = "Catch-up keeps 21 days of every channel. It is a small subscription at mysdatv.com; log in here with the same email and password."
-        labels = ["Log in", "Not now"]
-        m.actions = ["login", "home"]
+        ' Two lines at most: the heading above takes two (device, T16).
+        m.body.text = "Catch-up keeps 21 days of every channel. Subscribe at " + ScAppHostText() + ", then log in here."
+        labels = ["Log in", "Not now", "Help"]
+        m.actions = ["login", "home", "help"]
     end if
 
     m.perksGroup.removeChildrenIndex(m.perksGroup.getChildCount(), 0)
@@ -94,6 +101,12 @@ sub draw()
     end for
     if m.btnIndex > m.pills.count() - 1 then m.btnIndex = 0
     paintPills()
+end sub
+
+sub onQrs()
+    if m.top.active then ScAccountQrsDraw(m.qrRow)
+    ' The words mention the codes only when there are some (ScQrHint).
+    draw()
 end sub
 
 ' Today's grabs from whatever schedules are loaded, nine at most.
@@ -156,6 +169,8 @@ function onKeyEvent(key as string, press as boolean) as boolean
             m.global.openScreen = "home"
         else if a = "catchup"
             m.global.openScreen = "catchup"
+        else if a = "help"
+            m.global.openDialog = { id: "help", title: "Help", body: ScHelpText(), buttons: ["OK"] }
         else if a = "logout"
             m.global.openDialog = { id: "signOut", title: "Log out of mySDAtv?", body: "Live channels and radio stay free. You can log in again any time.", buttons: ["Log out", "Cancel"] }
         end if

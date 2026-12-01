@@ -2,9 +2,10 @@
 <!--
   ScAccount - C8. Signed out: "Never miss a programme again", what catch-up
   gives, Log in / Not now. Signed in: who, whether catch-up is on the
-  account, Watch catch-up / Log out. Always: two QR cards in a row below,
-  sign up and subscribe at mysdatv.com and donate (ScLinks.brs). Behind, a tilted wall of today's frame grabs at 32 %, faded
-  out to the left.
+  account, Watch catch-up / Log out. Always: the Account QR cards in a row
+  below, from GET /api/public/account-qrs (ScLinks.brs; today "Scan to sign
+  up" and "Scan to give"). Behind, a tilted wall of today's frame grabs at
+  32 %, faded out to the left.
 -->
 <component name="ScAccount" extends="Group">
   <interface>
@@ -32,10 +33,9 @@
     <Group id="perks" translation="[184, 530]" />
     <Group id="buttons" translation="[184, 702]" />
 
-    <!-- The two mySDAtv pages as codes, in a row under the buttons (owner,
-         2026-11-19: on the Profile screen too, "below, horizontally"). They
-         replace the old donation.PNG card. On multiples of 3 plane px. -->
-    <ScQrCard id="joinCard" translation="[186, 801]" />
-    <ScQrCard id="giveCard" translation="[822, 801]" />
+    <!-- The Account QR cards in a row under the buttons (owner, 2026-11-19:
+         "below, horizontally"; 2026-11-25: from the API, the same on every
+         TV). On multiples of 3 plane px. -->
+    <Group id="qrRow" translation="[186, 801]" />
   </children>
 </component>

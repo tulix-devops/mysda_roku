@@ -3,7 +3,11 @@
   ScFeedTask - one catalogue list (8 Television, 9 Languages, 10 Radios),
   fetched AND parsed here, off the render thread. The result is a ContentNode
   whose children are channel nodes:
-    id title scLogo url scDvr scStream scKind scLang scIndex
+    id title scLogo url scDvr scStream scKind scLang scIndex scMeta
+  in the operators' order from the registry cache (section "mysda",
+  order.<category>), when there is one (T16).
+  kind "order" (after boot): GET mysda /api/public/channels for every
+  category into that cache; no result, only `done`.
   `done` is set last, after `result`, `ok` and `status`.
 -->
 <component name="ScFeedTask" extends="Task">

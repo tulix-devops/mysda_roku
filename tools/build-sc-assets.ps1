@@ -303,6 +303,17 @@ New-Glyph 'nav_churches' {
     $g.DrawLines($pen, [System.Drawing.PointF[]]@((pt 16.5 35 $u), (pt 16.5 28 $u), (pt 23.5 28 $u), (pt 23.5 35 $u)))
 } 36
 
+# Movies & Series (2026-11-25, T26): a clapperboard - the board, its open
+# clapper with two stripes, and a play mark on the board.
+New-Glyph 'nav_movies' {
+    param($g, $pen, $brush, $u)
+    $g.DrawPath($pen, (New-RoundedPath (5*$u) (16*$u) (30*$u) (19*$u) (3*$u)))
+    $g.DrawLines($pen, [System.Drawing.PointF[]]@((pt 5.5 12.5 $u), (pt 32 5.5 $u), (pt 33 9.5 $u), (pt 6.5 16 $u)))
+    $g.DrawLine($pen, (pt 14 10.5 $u), (pt 17 14.5 $u))
+    $g.DrawLine($pen, (pt 22.5 8.3 $u), (pt 25.5 12.3 $u))
+    $g.DrawLines($pen, [System.Drawing.PointF[]]@((pt 17 21 $u), (pt 24.5 25.5 $u), (pt 17 30 $u), (pt 17 21 $u)))
+} 36
+
 # Buttons and the player transport.
 New-Glyph 'play' {
     param($g, $pen, $brush, $u)
@@ -324,7 +335,7 @@ New-Glyph 'check' {
     param($g, $pen, $brush, $u)
     $g.DrawLines($pen, [System.Drawing.PointF[]]@((pt 8 21 $u), (pt 16 29 $u), (pt 32 11 $u)))
 } 24 4.0
-Write-Host "glyphs       -> nav_home, nav_channels, nav_radio, nav_catchup, nav_account, play, pause, restart, check"
+Write-Host "glyphs       -> nav_home, nav_channels, nav_radio, nav_catchup, nav_movies, nav_churches, nav_account, play, pause, restart, check"
 
 # -- 5. The WHOLE logo, at the size it is drawn ------------------------------
 # 144x75 at (12, 40) above the capsule (showcase.md). Never a crop of the

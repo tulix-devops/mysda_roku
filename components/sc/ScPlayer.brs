@@ -52,12 +52,6 @@ sub init()
     nc.uri = ScShape("caps14")
     nc.blendColor = "0x12141BFF"
 
-    lab(m.top.findNode("tabRec"), m.t.fXB, 20, m.t.cText2)
-    lab(m.top.findNode("tabLive"), m.t.fXB, 20, m.t.cText2)
-    tb = m.top.findNode("tabBar")
-    tb.uri = ScShape("r2")
-    tb.blendColor = m.t.cAccent
-
     buildControls()
     m.stripPool = []
     m.recPool = []
@@ -87,6 +81,15 @@ sub onItem()
     item = m.top.item
     if item = invalid then return
     m.mode = item.scKind
+    ' A film (T16) plays in the recording mode: bar, pause, seek, the saved
+    ' place. Its headers carry the paid-film cookie.
+    m.isFilm = (m.mode = "film")
+    m.headers = []
+    if m.isFilm
+        m.mode = "catchup"
+        if type(item.scHeaders) = "roArray" then m.headers = item.scHeaders
+        m.filmLine = ScStr(item.scFilmLine)
+    end if
     m.channel = item.scChannel
     m.prog = item.scProg
     m.list = item.scList
@@ -150,6 +153,9 @@ sub playUrl(url as string, title as string, isLive as boolean)
     c.title = title
     c.streamFormat = "hls"
     c.live = isLive
+    ' A paid film's mysda_vod_<asset> cookie goes with the playlist and every
+    ' segment (they are all on mysda.itulix.com/vod/<asset>/).
+    if not isLive and type(m.headers) = "roArray" and m.headers.count() > 0 then c.HttpHeaders = m.headers
     m.errored = false
     m.ended = false
     ' Position events from the stream being replaced are ignored until this
@@ -220,6 +226,9 @@ sub onEnded()
     if m.ended then return
     m.ended = true
     writePosition(m.prog.scRec, 0)
+    ' An episode's list may have grown while this one played (the series
+    ' page loads the season's later pages in the background).
+    if m.next = invalid then m.next = findNext()
     if m.next <> invalid
         playNext()
     else
@@ -240,6 +249,19 @@ sub hideChrome()
     ' A paused recording keeps its controls up.
     if m.mode = "catchup" and m.video.state = "paused" then return
     m.chrome.visible = false
+    if m.mode <> "live" then return
+    ' The panel is down: nobody is using the row now, so a later answer may
+    ' set it again (review-1 M1: a yes that arrives while the panel is
+    ' hidden must not be held back).
+    m.rowPicked = false
+    ' Catch-up (or the channel's recordings) arrived while the viewer was
+    ' using the live strip: it was left alone under their hand; now the
+    ' panel is down, the next time it shows it is the recordings (owner,
+    ' 2026-11-26: no live channels for a viewer with catch-up).
+    if m.row = "live" and m.recs.count() > 0
+        m.row = "rec"
+        drawRows()
+    end if
 end sub
 
 sub onTick()
@@ -353,7 +375,6 @@ sub drawStrip()
     else
         hint = "OK to watch " + m.stripChannels[m.stripIndex].title
     end if
-    if m.recs.count() > 0 then hint = hint + " · Up for recordings"
     m.top.findNode("stripHint").text = hint
 end sub
 
@@ -366,8 +387,10 @@ end function
 
 ' The playing channel's recordings (schedule node scRecent, newest first),
 ' or none when the viewer has no catch-up. Keeps the highlighted recording
-' across a reload; shows the Recordings row unless the viewer has already
-' used the strip (it never swaps under a moving hand).
+' across a reload. With recordings the panel is the Recordings row ONLY (no
+' live channels, no tab line: owner, 2026-11-26); without, the live strip.
+' A late answer never swaps the row under a moving hand: hideChrome swaps
+' it once the panel is down.
 sub refreshRecs()
     keep = ""
     if m.recIndex < m.recs.count() then keep = m.recs[m.recIndex].scRec
@@ -396,35 +419,9 @@ sub refreshRecs()
 end sub
 
 sub drawRows()
-    hasRecs = (m.recs.count() > 0)
-    m.top.findNode("tabs").visible = hasRecs
     m.top.findNode("strip").visible = (m.row = "live")
     m.top.findNode("recRow").visible = (m.row = "rec")
-    if hasRecs then drawTabs()
     if m.row = "rec" then drawRecRow() else drawStrip()
-end sub
-
-' "RECORDINGS   LIVE CHANNELS": the shown row white over an accent bar.
-sub drawTabs()
-    a = m.top.findNode("tabRec")
-    b = m.top.findNode("tabLive")
-    wa = ScTextW(a.text, 20, "xb")
-    wb = ScTextW(b.text, 20, "xb")
-    a.width = wa + 4
-    b.width = wb + 4
-    b.translation = [wa + 40, 0]
-    bar = m.top.findNode("tabBar")
-    if m.row = "rec"
-        a.color = m.t.cText
-        b.color = m.t.cText2
-        bar.translation = [0, 38]
-        bar.width = wa
-    else
-        a.color = m.t.cText2
-        b.color = m.t.cText
-        bar.translation = [wa + 40, 38]
-        bar.width = wb
-    end if
 end sub
 
 ' Up to six recording cards, the highlighted one big (336x189) with the
@@ -533,7 +530,7 @@ sub drawRecRow()
             x = x + w + 22
         end if
     end for
-    m.top.findNode("stripHint").text = "Left / Right to choose · OK to watch this recording · Down for live channels"
+    m.top.findNode("stripHint").text = "Left / Right to choose · OK to watch this recording"
 end sub
 
 ' OK on a recording: the catch-up player, through the scene's gate; Back
@@ -638,14 +635,32 @@ sub drawVod()
         logo = ch.scLogo
     end if
     m.top.findNode("vodBadgeLogo").uri = logo
-    m.top.findNode("vodLine").text = chName + " · " + ScDayShort(p.scStart) + " · " + ScClock(p.scStart) + " · recording"
+    film = (m.isFilm = true)
+    ' No channel badge on a film (it would be an empty plate).
+    m.top.findNode("vodBadgePlate").visible = not film
+    m.top.findNode("vodBadgeLogo").visible = not film
+    if film then m.top.findNode("vodLine").translation = [0, 678] else m.top.findNode("vodLine").translation = [98, 678]
+    if film
+        line = "Film"
+        if m.filmLine <> "" then line = line + " · " + m.filmLine
+        ' An episode carries its own line ("Series · Season 1, episode 3 ·
+        ' 24 min"), which changes as the next one plays (T26).
+        if p.hasField("scLine") then line = p.scLine
+        m.top.findNode("vodLine").text = line
+    else
+        m.top.findNode("vodLine").text = chName + " · " + ScDayShort(p.scStart) + " · " + ScClock(p.scStart) + " · recording"
+    end if
     m.top.findNode("vodTitle").text = ScProgLabel(p)
     card = m.top.findNode("nextCard")
     card.visible = (m.next <> invalid)
     if m.next <> invalid
         m.top.findNode("nextThumb").uri = m.next.scThumb
         m.top.findNode("nextTitle").text = ScProgLabel(m.next)
-        m.top.findNode("nextWhen").text = ScDayShort(m.next.scStart) + " · " + ScClock(m.next.scStart)
+        if m.next.hasField("scEpShort")
+            m.top.findNode("nextWhen").text = m.next.scEpShort
+        else
+            m.top.findNode("nextWhen").text = ScDayShort(m.next.scStart) + " · " + ScClock(m.next.scStart)
+        end if
     end if
     if m.ctl = 3 and m.next = invalid then m.ctl = 1
     drawBar()
@@ -672,6 +687,21 @@ end sub
 ' on the same channel that starts after this one ends and has aired.
 function findNext() as dynamic
     if m.list = invalid or m.prog = invalid then return invalid
+    ' An episode (T26): the one after it in the season's loaded list, which
+    ' is in watching order.
+    if m.isFilm = true
+        kids = ScChildren(m.list)
+        for i = 0 to kids.count() - 2
+            if kids[i].scRec = m.prog.scRec
+                nx = kids[i + 1]
+                ' A PAID one has no playlist of its own: playNext hands it to
+                ' the scene's /play gate (API 1.6.0).
+                if nx.url <> "" or (nx.hasField("scAccess") and nx.scAccess = "PAID") then return nx
+                return invalid
+            end if
+        end for
+        return invalid
+    end if
     best = invalid
     now = ScNowSecs()
     for each c in ScChildren(m.list)
@@ -690,6 +720,15 @@ sub playNext()
     p = m.next
     if p = invalid then return
     savePosition()
+    if p.url = ""
+        ' A PAID episode next: the scene closes this player and asks /play,
+        ' which plays it if this account may watch it, else shows the buy
+        ' popup (ScScene onOpenFilm).
+        m.next = invalid
+        m.global.closeOverlay = m.global.closeOverlay + 1
+        m.global.openFilm = p
+        return
+    end if
     m.prog = p
     m.dur = p.scEnd - p.scStart
     m.resumeAt = readPosition(p.scRec)
@@ -775,11 +814,6 @@ function onKeyEvent(key as string, press as boolean) as boolean
     showChrome()
 
     if m.mode = "live"
-        if m.recs.count() > 0 and (key = "up" or key = "down")
-            if key = "down" then m.row = "live" else m.row = "rec"
-            drawRows()
-            return true
-        end if
         if m.row = "rec"
             nr = m.recs.count()
             if key = "left" and m.recIndex > 0

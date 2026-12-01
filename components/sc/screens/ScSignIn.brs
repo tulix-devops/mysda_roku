@@ -44,9 +44,10 @@ sub init()
     m.keyboard.observeField("text", "onTyped")
     m.keyboard.showTextEditBox = false
 
-    m.joinCard = m.top.findNode("joinCard")
-    m.giveCard = m.top.findNode("giveCard")
-    ScQrCardsFill(m.joinCard, m.giveCard)
+    ' The Account QR cards (ScLinks.brs): drawn when the page shows, and
+    ' again if the list lands while it is up.
+    m.qrRow = m.top.findNode("qrRow")
+    m.global.observeField("accountQrs", "onQrs")
 
     m.email = ""
     m.password = ""
@@ -70,9 +71,7 @@ sub onActiveChanged()
         setKeyboardText("")
         secure(false)
         repaint()
-        ' The codes are made once, just after the page first shows (each
-        ' encode holds the render thread 0.1-0.3 s).
-        ScQrCardsArm(m.joinCard, m.giveCard)
+        drawQrs()
     else
         m.password = ""
         m.email = ""
@@ -158,12 +157,25 @@ sub onAuthResult()
     m.message.color = m.t.cLive
     if res.reason = "credentials"
         m.message.text = "That email address and password don't match. Check them and try again."
+    else if res.reason = "busy"
+        m.message.text = "Too many tries. Wait a few minutes, then try again."
     else if res.reason = "network"
         m.message.text = "This Roku can't reach mySDAtv. Check the connection and try again."
     else
         m.message.text = "We couldn't log you in. Try again."
     end if
     repaint()
+end sub
+
+sub onQrs()
+    if m.top.active then drawQrs()
+end sub
+
+' The note beside the cards fits beside two; with none, or three, it goes.
+sub drawQrs()
+    ScAccountQrsDraw(m.qrRow)
+    n = m.qrRow.getChildCount()
+    m.top.findNode("note").visible = (n >= 1 and n <= 2)
 end sub
 
 function masked(n as integer) as string

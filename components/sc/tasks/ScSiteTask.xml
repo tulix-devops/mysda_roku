@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  ScSiteTask - mysda.itulix.com site settings (T16) and the Account QR cards
+  (T26).
+    GET /api/public/settings -> result { phone?, phoneUS?, email?, passPrice?,
+                                         appUrl? (links.app) }
+    (only values that pass their check; missing keys are simply absent)
+    GET /api/public/account-qrs -> qrs { items: [{ label, title, body, png }],
+                                         status } (API order, three at most)
+-->
+<component name="ScSiteTask" extends="Task">
+  <interface>
+    <field id="result" type="assocarray" />
+    <field id="qrs" type="assocarray" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/ScTime.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScData.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScNet.brs" />
+  <script type="text/brightscript" uri="pkg:/components/sc/tasks/ScSiteTask.brs" />
+</component>

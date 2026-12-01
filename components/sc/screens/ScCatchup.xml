@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
-  ScCatchup - C5, catch-up by series: "Earlier today" (every loaded channel,
+  ScCatchup - C5. Catch-up by series (Movies and Series are their own
+  destination, ScMovies; owner, 2026-11-25): "Earlier today" (every loaded channel,
   newest first), then one row per series - exact title within one channel's
   21 days (3ABN Homecoming 57, The Carter Report 30, ...). Each card is the
   recording's grab with its logo badge and its length bottom-right; OK plays

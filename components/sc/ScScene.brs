@@ -16,8 +16,12 @@ sub init()
     m.nav = m.top.findNode("nav")
     m.dialog = m.top.findNode("dialog")
     m.signin = m.top.findNode("signin")
+    ' The buy popup for a paid movie or episode (T26, API 1.6.0).
+    m.buy = m.top.findNode("buy")
+    m.buy.observeField("answer", "onBuyAnswer")
     m.playerHost = m.top.findNode("playerHost")
     m.channelPage = m.top.findNode("channelPage")
+    m.seriesPage = m.top.findNode("seriesPage")
     m.logo = m.top.findNode("logo")
     m.clock = m.top.findNode("clock")
     m.navFade = m.top.findNode("navFade")
@@ -26,12 +30,14 @@ sub init()
     m.clock.font = ScFont(m.t.fSemi, 27)
     m.clock.color = m.t.cText2
 
-    m.screenNames = ["home", "channels", "radio", "catchup", "churches", "account"]
+    m.screenNames = ["home", "channels", "radio", "catchup", "movies", "churches", "account"]
     m.current = "home"
     m.player = invalid
     m.pendingPlay = invalid
     m.authTask = invalid
     m.accessTask = invalid
+    m.meTask = invalid
+    m.waitMe = false
     m.booted = false
     m.pendingDeepLink = invalid
 
@@ -42,6 +48,7 @@ sub init()
     m.global.observeField("schedWant", "onSchedWant")
     m.global.observeField("openScreen", "onOpenScreen")
     m.global.observeField("openChannel", "onOpenChannel")
+    m.global.observeField("openSeries", "onOpenSeries")
     m.global.observeField("playItem", "onPlayItem")
     m.global.observeField("closeOverlay", "onCloseOverlay")
     m.global.observeField("openDialog", "onOpenDialog")
@@ -49,6 +56,12 @@ sub init()
     m.global.observeField("openSignIn", "onOpenSignIn")
     m.global.observeField("requestSignOut", "onRequestSignOut")
     m.global.observeField("checkAccess", "startAccessCheck")
+    m.global.observeField("openFilm", "onOpenFilm")
+    m.global.observeField("filmsRetry", "onFilmsRetry")
+    m.listsPending = 0
+    m.filmGen = 0
+    m.filmTask = invalid
+    m.pendingFilm = invalid
     m.nav.observeField("choose", "onNavChoose")
     m.nav.observeField("navHasFocus", "onNavFocus")
     m.signin.observeField("outcome", "onSignInOutcome")
@@ -110,7 +123,18 @@ sub finishBoot()
     m.top.signalBeacon("AppLaunchComplete")
     ' A stored session: learn now whether it has catch-up, so the live
     ' player can offer recordings from its first frame.
-    if m.global.viewerSignedIn then startAccessCheck()
+    if m.global.viewerSignedIn
+        startAccessCheck()
+        startMe()
+    end if
+    ' Films after the channel is up: never part of the boot gate
+    ' (knowledge/dev-roku/secondary-feed-must-not-join-the-boot-gate).
+    startFilms()
+    startSite()
+    ' The operators' channel order for the NEXT launch (review C2).
+    m.orderTask = CreateObject("roSGNode", "ScFeedTask")
+    m.orderTask.kind = "order"
+    m.orderTask.control = "RUN"
     applyPendingDeepLink()
 end sub
 
@@ -172,8 +196,7 @@ end function
 ' viewer chose it); otherwise the capsule keeps focus.
 sub showScreen(name as string, focusContent as boolean)
     if screenNode(name) = invalid then name = "home"
-    m.channelPage.visible = false
-    m.channelPage.active = false
+    hideOverlays()
     for each n in m.screenNames
         s = screenNode(n)
         s.visible = (n = name)
@@ -188,8 +211,9 @@ sub showScreen(name as string, focusContent as boolean)
 end sub
 
 sub focusPage()
-    if m.channelPage.visible
-        m.channelPage.setFocus(true)
+    ov = overlayUp()
+    if ov <> invalid
+        ov.setFocus(true)
     else
         screenNode(m.current).setFocus(true)
     end if
@@ -231,6 +255,7 @@ sub onOpenScreen()
     name = m.global.openScreen
     if name = invalid or name = "" then return
     m.pendingPlay = invalid
+    dropFilm()
     destroyPlayer()
     closeDialog()
     showChrome(true)
@@ -245,6 +270,7 @@ sub onOpenChannel()
     destroyPlayer()
     closeDialog()
     showChrome(true)
+    hideOverlays()
     m.channelPage.channel = invalid
     m.channelPage.channel = ch
     m.channelPage.visible = true
@@ -256,10 +282,42 @@ sub onOpenChannel()
 end sub
 
 sub closeChannelPage()
-    m.channelPage.visible = false
-    m.channelPage.active = false
+    hideOverlays()
     screenNode(m.current).visible = true
     focusPage()
+end sub
+
+' The series page, like the channel page, over the current destination
+' (Movies & Series); one overlay at a time.
+sub onOpenSeries()
+    s = m.global.openSeries
+    if s = invalid then return
+    destroyPlayer()
+    closeDialog()
+    showChrome(true)
+    hideOverlays()
+    m.seriesPage.series = invalid
+    m.seriesPage.series = s
+    m.seriesPage.visible = true
+    m.seriesPage.active = true
+    screenNode(m.current).visible = false
+    m.nav.navHasFocus = false
+    m.seriesPage.setFocus(true)
+    ScFocusChanged()
+end sub
+
+' The overlay page on display (channel or series), or invalid.
+function overlayUp() as dynamic
+    if m.channelPage.visible then return m.channelPage
+    if m.seriesPage.visible then return m.seriesPage
+    return invalid
+end function
+
+sub hideOverlays()
+    for each p in [m.channelPage, m.seriesPage]
+        p.visible = false
+        p.active = false
+    end for
 end sub
 
 ' The logo, the clock, the capsule and the fades: down only for the player
@@ -330,12 +388,24 @@ sub onDialogResult()
         m.pendingPlay = invalid
     else if id = "signOut"
         if idx = 0 then onRequestSignOut()
+    else if id = "filmWait"
+        ' Cancel: a late answer is stale.
+        m.filmGen = m.filmGen + 1
+        m.pendingFilm = invalid
+    else if id = "filmError"
+        if idx = 0 and m.pendingFilm <> invalid
+            askFilm(m.pendingFilm, false)
+            return
+        end if
+        m.pendingFilm = invalid
     end if
     restoreFocus()
 end sub
 
 sub restoreFocus()
-    if m.player <> invalid
+    if m.buy.visible
+        m.buy.setFocus(true)
+    else if m.player <> invalid
         m.player.setFocus(true)
     else if m.signin.visible
         m.signin.setFocus(true)
@@ -368,6 +438,7 @@ end sub
 sub onOpenSignIn()
     destroyPlayer()
     closeDialog()
+    hideBuy()
     m.signinReturnNav = m.nav.navHasFocus
     showChrome(false)
     m.signin.visible = true
@@ -415,6 +486,14 @@ sub onSignInOutcome()
     m.signin.active = false
     m.signin.visible = false
     showChrome(true)
+    if m.signin.outcome = "signedIn" and m.pendingFilm <> invalid
+        ' Logged in from the buy popup: ask /play again now (it plays if this
+        ' account bought it, else the popup comes back with Check payment).
+        focusPage()
+        askFilm(m.pendingFilm, false)
+        return
+    end if
+    m.pendingFilm = invalid
     if m.signin.outcome = "signedIn" and m.pendingPlay <> invalid
         ' The access check started on sign-in plays it when it answers.
         focusPage()
@@ -422,6 +501,321 @@ sub onSignInOutcome()
     end if
     m.pendingPlay = invalid
     if m.signinReturnNav = true then openNav() else focusPage()
+end sub
+
+' ---------------------------------------------------------------- films --
+
+sub startSite()
+    task = CreateObject("roSGNode", "ScSiteTask")
+    task.observeField("result", "onSiteDone")
+    task.observeField("qrs", "onQrsDone")
+    m.siteTask = task
+    task.control = "RUN"
+end sub
+
+' The settings, then the Account QR cards (ScSiteTask). The task is kept
+' (m.siteTask) until its run ends.
+sub onSiteDone(msg as object)
+    res = msg.getData()
+    if type(res) <> "roAssociativeArray" then return
+    ' The QR retry runs the settings call again: an empty answer never
+    ' replaces good settings from before (review C4).
+    cur = m.global.siteSettings
+    if res.count() > 0 or type(cur) <> "roAssociativeArray" or cur.count() = 0 then m.global.siteSettings = res
+end sub
+
+' The Account QR cards. A call that did not answer 200 is tried once more,
+' 30 s later (the whole site task: settings and cards).
+sub onQrsDone(msg as object)
+    q = msg.getData()
+    if type(q) <> "roAssociativeArray" then return
+    if q.status = 200 or type(m.global.accountQrs) <> "roAssociativeArray" or m.global.accountQrs.count() = 0 then m.global.accountQrs = q
+    if q.status <> 200 and m.qrsRetry = invalid
+        m.qrsRetry = CreateObject("roSGNode", "Timer")
+        m.qrsRetry.duration = 30
+        m.qrsRetry.repeat = false
+        m.qrsRetry.observeField("fire", "startSite")
+        m.qrsRetry.control = "start"
+    end if
+end sub
+
+' Whatever a film request was waiting for is overtaken, and its popup goes
+' (every caller moves focus on; knowledge/shared/close-overlay-layers-at-
+' the-switch-not-per-caller).
+sub dropFilm()
+    m.filmGen = m.filmGen + 1
+    m.pendingFilm = invalid
+    hideBuy()
+end sub
+
+' The films and the series lists, one task each, for the Movies & Series
+' destination (owner, 2026-11-25: its own tab, after Catch-up).
+sub startFilms()
+    if m.listsPending > 0 then return
+    m.listsPending = 2
+    m.listsFailed = false
+    m.newFilms = invalid
+    m.newSeries = invalid
+    m.global.filmsState = "loading"
+    m.global.filmsVersion = m.global.filmsVersion + 1
+    m.filmsListTask = startList("list", "onListDone")
+    m.seriesListTask = startList("series", "onListDone")
+end sub
+
+' Try again on Movies & Series, or the page shown after a failed load.
+sub onFilmsRetry()
+    if m.global.filmsState = "failed" then startFilms()
+end sub
+
+function startList(kind as string, handler as string) as object
+    task = CreateObject("roSGNode", "ScFilmTask")
+    task.kind = kind
+    task.observeField("done", handler)
+    task.control = "RUN"
+    return task
+end function
+
+' Both answers in, the page is built once: a list landing while the viewer
+' is on the other row never moves focus (review C9).
+sub onListDone(msg as object)
+    task = msg.getRoSGNode()
+    res = task.result
+    if type(res) <> "roAssociativeArray" or res.ok <> true then m.listsFailed = true
+    if task.kind = "series" then m.newSeries = task.list else m.newFilms = task.list
+    m.listsPending = m.listsPending - 1
+    if m.listsPending > 0 then return
+    m.filmsListTask = invalid
+    m.seriesListTask = invalid
+    n = 0
+    if m.newFilms <> invalid and m.newFilms.getChildCount() > 0
+        m.global.catFilms = m.newFilms
+        n = n + m.newFilms.getChildCount()
+    end if
+    if m.newSeries <> invalid and m.newSeries.getChildCount() > 0
+        m.global.catSeries = m.newSeries
+        n = n + m.newSeries.getChildCount()
+    end if
+    m.newFilms = invalid
+    m.newSeries = invalid
+    state = "empty"
+    if n > 0
+        state = "ok"
+    else if m.listsFailed
+        state = "failed"
+    end if
+    ? "[ScScene] movies & series: "; state; " ("; n; ")"
+    m.global.filmsState = state
+    m.global.filmsVersion = m.global.filmsVersion + 1
+end sub
+
+' A movie or an episode (openFilm). FREE with its own playlist plays at
+' once. Anything else asks GET /api/films/{slug}/play first (API 1.6.0: the
+' endpoint decides whether this viewer may watch, never the app), with a
+' request generation and a visible "Opening" state
+' (knowledge/dev-roku/async-gate-needs-generation-and-visible-state): a new
+' item, a player, a deep link or Cancel makes a late answer stale.
+sub onOpenFilm()
+    film = m.global.openFilm
+    if film = invalid then return
+    m.filmGen = m.filmGen + 1
+    m.pendingFilm = invalid
+    hideBuy()
+    if isEpisode(film)
+        if film.scAccess <> "PAID" and film.url <> ""
+            startPlayer(ScEpisodeItem(film, film.getParent(), film.url))
+            return
+        end if
+    else if film.scAccess = "FREE" and film.scHls <> ""
+        startPlayer(ScFilmItem(film, film.scHls))
+        return
+    end if
+    askFilm(film, false)
+end sub
+
+function isEpisode(film as object) as boolean
+    return film.hasField("scEpisode")
+end function
+
+' "Test Movie", or "Fixture Chronicles · S1 E2" for an episode.
+function filmName(film as object) as string
+    if isEpisode(film) and film.hasField("scSeriesTitle") and film.scSeriesTitle <> "" then return film.scSeriesTitle + " · " + film.scEpShort
+    return film.title
+end function
+
+' check: Check payment on the popup - the popup stays as it is and only its
+' status line says what is happening (owner: "won't rerender that screen").
+sub askFilm(film as object, check as boolean)
+    if check and m.buy.status = "checking" then return
+    m.filmGen = m.filmGen + 1
+    m.pendingFilm = film
+    task = CreateObject("roSGNode", "ScFilmTask")
+    task.kind = "play"
+    task.film = film
+    task.gen = m.filmGen
+    task.observeField("done", "onFilmPlayDone")
+    m.filmTask = task
+    if check
+        m.buy.status = "checking"
+    else
+        what = "this film"
+        if isEpisode(film) then what = "this episode"
+        m.global.openDialog = { id: "filmWait", title: "Opening " + filmName(film) + Chr(8230), body: "Checking that " + what + " is yours to watch.", buttons: ["Cancel"] }
+    end if
+    task.control = "RUN"
+end sub
+
+sub onFilmPlayDone(msg as object)
+    task = msg.getRoSGNode()
+    res = task.result
+    if m.filmTask <> invalid and m.filmTask.isSameNode(task) then m.filmTask = invalid
+    if type(res) <> "roAssociativeArray" or res.gen <> m.filmGen or m.pendingFilm = invalid then return
+    film = m.pendingFilm
+    checking = m.buy.visible
+    ' A 401 with the stored token: /account/me says whether that session
+    ' really ended (it clears and republishes only then; review-1 C1).
+    if res.reason = "signIn" and res.hadToken = true then startMe()
+    if res.ok = true
+        m.pendingFilm = invalid
+        hideBuy()
+        if isEpisode(film)
+            startPlayer(ScEpisodeItem(film, film.getParent(), res.url))
+        else
+            startPlayer(ScFilmItem(film, res.url))
+        end if
+        return
+    end if
+    if checking and res.reason = "buy"
+        m.buy.status = "notPaid"
+        return
+    end if
+    ' No answer, a server error or an unusable 200 while checking: the popup
+    ' stays and says which (review-1 C3, review-2 C3); try again from there.
+    if checking and (res.reason = "network" or res.reason = "error")
+        m.buy.status = res.reason
+        return
+    end if
+    if res.reason = "buy" or res.reason = "signIn"
+        ' signIn while checking: the session ran out; the popup comes back
+        ' with Log in instead of Check payment.
+        closeDialog()
+        showBuy(film, res)
+        return
+    end if
+    hideBuy()
+    closeDialog()
+    if res.reason = "lockOff"
+        m.pendingFilm = invalid
+        m.global.openDialog = { id: "filmLocked", title: "Paid videos can't play right now", body: "mySDAtv can't play paid movies and episodes at the moment. Try again later.", buttons: ["OK"] }
+    else if res.reason = "missing"
+        m.pendingFilm = invalid
+        m.global.openDialog = { id: "filmMissing", title: "This isn't available", body: "It may have been taken down. Try another one.", buttons: ["OK"] }
+    else
+        body = "This Roku couldn't reach mySDAtv. Check the connection and try again."
+        if res.reason = "error" then body = "mySDAtv couldn't answer just now. Try again in a moment."
+        m.global.openDialog = { id: "filmError", title: "We couldn't open it", body: body, buttons: ["Try again", "Not now"] }
+    end if
+end sub
+
+' ----------------------------------------------------------- buy popup --
+
+' "Buy + pass" (owner, 2026-11-25): a code for the item's own buy page when
+' it is sold alone (it has a price), and one for the Movies pass. 403:
+' Check payment; 401: Log in (with the same account the phone pays with).
+sub showBuy(film as object, res as object)
+    kicker = "Buy this movie"
+    price = -1
+    if isEpisode(film)
+        kicker = "Buy the series"
+        if film.hasField("scBuyPrice") then price = film.scBuyPrice
+    else if film.scAccess = "PAID"
+        price = film.scPrice
+    end if
+    buy = res.buyUrl
+    if buy = "" and film.hasField("scBuy") then buy = film.scBuy
+    cards = []
+    if price > 0 and buy <> "" then cards.push({ kicker: kicker, title: ScPrice(price), body: ScShortUrl(buy), url: buy })
+    if res.passUrl <> ""
+        per = "Monthly"
+        if res.passPrice > 0 then per = ScPrice(res.passPrice) + "/month"
+        cards.push({ kicker: "Movies pass", title: per, body: "Every paid movie and series · " + ScShortUrl(res.passUrl), url: res.passUrl })
+    else if cards.count() = 0 and buy <> ""
+        ' No pass address in the answer: the item's buy page sells the pass too.
+        cards.push({ kicker: "Buy on mySDAtv", title: "Scan to buy", body: ScShortUrl(buy), url: buy })
+    end if
+    ' No usable link for a code: the words say where to pay instead
+    ' (review-1 C4).
+    how = "scan a code with your phone to pay on mysda.itulix.com"
+    if cards.count() = 0 then how = "pay for it on mysda.itulix.com"
+    if res.reason = "signIn"
+        body = "Already paid, or have the Movies pass? Log in with that account. Or " + how + "."
+        buttons = ["Log in", "Not now"]
+        actions = ["login", "close"]
+    else
+        body = UCase(Left(how, 1)) + Mid(how, 2) + ", then choose Check payment."
+        buttons = ["Check payment", "Not now"]
+        actions = ["check", "close"]
+    end if
+    m.buy.spec = { title: filmName(film), body: body, cards: cards, buttons: buttons, actions: actions }
+    m.buy.visible = true
+    m.buy.setFocus(true)
+    ScFocusChanged()
+end sub
+
+' Callers move focus on (a hidden node keeps focus otherwise).
+sub hideBuy()
+    if m.buy.visible then m.buy.visible = false
+    m.buy.status = ""
+end sub
+
+sub onBuyAnswer()
+    a = m.buy.answer
+    if type(a) <> "roAssociativeArray" or not m.buy.visible then return
+    act = a.action
+    if act = "check"
+        ' The same popup; only its status line changes until /play answers.
+        if m.pendingFilm <> invalid then askFilm(m.pendingFilm, true)
+        return
+    end if
+    if act = "login"
+        ' pendingFilm stays: once signed in, /play is asked again.
+        onOpenSignIn()
+        return
+    end if
+    dropFilm()
+    restoreFocus()
+end sub
+
+' GET /account/me: the name on Account, and a session the server ended.
+' Its own Task, so it never waits behind a sign-in or the access check.
+sub startMe()
+    if m.meTask <> invalid then return
+    task = CreateObject("roSGNode", "ScAuthTask")
+    task.kind = "me"
+    task.observeField("result", "onMeDone")
+    m.meTask = task
+    task.control = "RUN"
+end sub
+
+sub onMeDone(msg as object)
+    res = msg.getRoSGNode().result
+    m.meTask = invalid
+    if type(res) <> "roAssociativeArray" then return
+    if res.ok = true or res.reason = "signedOut" then publishSession()
+    ' A recording was waiting on a refused catch-up check: now that /me has
+    ' answered, say the right thing (review-4 M1).
+    waiting = (m.waitMe = true)
+    m.waitMe = false
+    if not waiting or m.pendingPlay = invalid then return
+    if res.reason = "signedOut"
+        m.global.openDialog = { id: "needLogin", title: "Please log in again", body: "Your session has ended. Log in to keep watching recordings.", buttons: ["Log in", "Not now"] }
+    else if res.ok = true
+        m.global.openDialog = { id: "needSub", title: "Catch-up isn't on this account yet", body: ScSubscribeText() + ScQrHint(" Or scan a code on the Account screen."), buttons: ["Account", "Not now"] }
+    else
+        ' /me could not judge it (a sign-in from the old system, which /me
+        ' never checks, or no answer): nothing is cleared; offer a fresh
+        ' sign-in (review-4 L1).
+        m.global.openDialog = { id: "needLogin", title: "Log in again to watch recordings", body: "mySDAtv didn't accept this sign-in for recordings. Log in again to keep watching.", buttons: ["Log in", "Not now"] }
+    end if
 end sub
 
 ' --------------------------------------------------------- catch-up gate --
@@ -444,6 +838,9 @@ sub onAccessDone(msg as object)
     if type(res) <> "roAssociativeArray" then return
     access = res.access
     ? "[ScScene] catch-up access: "; access; " ("; res.status; ")"
+    ' check-purchase refused the sign-in: it means no catch-up, nothing more;
+    ' /account/me decides whether the session has ended (owner, 2026-11-27).
+    if res.refused = true then startMe()
     if access = "unauthorized"
         m.global.catchupAccess = ""
         publishSession()
@@ -453,11 +850,17 @@ sub onAccessDone(msg as object)
     end if
     item = m.pendingPlay
     if item = invalid then return
+    ' Refused: /me (asked above) decides between "log in again" and "not on
+    ' this account"; onMeDone opens the dialog (review-4 M1).
+    if res.refused = true and access = "no"
+        m.waitMe = true
+        return
+    end if
     if access = "yes"
         m.pendingPlay = invalid
         startPlayer(item)
     else if access = "no"
-        m.global.openDialog = { id: "needSub", title: "Catch-up isn't on this account yet", body: "Recordings are part of a mySDAtv subscription. Subscribe at mysdatv.com, or scan the donation code on the Account screen.", buttons: ["Account", "Not now"] }
+        m.global.openDialog = { id: "needSub", title: "Catch-up isn't on this account yet", body: ScSubscribeText() + ScQrHint(" Or scan a code on the Account screen."), buttons: ["Account", "Not now"] }
     else if access = "unauthorized"
         m.global.openDialog = { id: "needLogin", title: "Please log in again", body: "Your session has ended. Log in to keep watching recordings.", buttons: ["Log in", "Not now"] }
     else
@@ -472,8 +875,9 @@ sub onPlayItem()
     if item = invalid then return
     if item.scKind = "catchup" and m.global.catchupAccess <> "yes"
         m.pendingPlay = item
+        m.waitMe = false
         if not m.global.viewerSignedIn
-            m.global.openDialog = { id: "needLogin", title: "Log in to watch recordings", body: "Catch-up keeps 21 days of every channel. Log in with your mysdatv.com subscription.", buttons: ["Log in", "Not now"] }
+            m.global.openDialog = { id: "needLogin", title: "Log in to watch recordings", body: "Catch-up keeps 21 days of every channel. Log in with your mySDAtv account.", buttons: ["Log in", "Not now"] }
         else
             startAccessCheck()
         end if
@@ -484,8 +888,9 @@ end sub
 
 sub startPlayer(item as object)
     ' Whatever was waiting on the catch-up check is overtaken: a late "yes"
-    ' must not replace what is playing now (review C3).
+    ' must not replace what is playing now (review C3). The same for a film.
     m.pendingPlay = invalid
+    dropFilm()
     ' A player replacing a player (a recording opened from the live player,
     ' or Back from it to live) keeps the first one's way home.
     if m.player = invalid then m.playerReturnNav = m.nav.navHasFocus
@@ -524,7 +929,7 @@ sub onCloseOverlay()
         if m.playerReturnNav = true then openNav() else focusPage()
         return
     end if
-    if m.channelPage.visible then closeChannelPage()
+    if overlayUp() <> invalid then closeChannelPage()
 end sub
 
 ' ------------------------------------------------------------- deep link --
@@ -546,6 +951,7 @@ sub applyPendingDeepLink()
     if ch = invalid and m.feedsPending > 0 then return
     m.pendingDeepLink = invalid
     m.pendingPlay = invalid
+    dropFilm()
     destroyPlayer()
     closeDialog()
     if m.signin.visible
@@ -571,7 +977,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
     if m.player <> invalid or m.signin.visible or m.dialog.visible then return false
     if key = "back"
-        if m.channelPage.visible and not m.nav.navHasFocus
+        if overlayUp() <> invalid and not m.nav.navHasFocus
             closeChannelPage()
             return true
         end if
@@ -579,8 +985,8 @@ function onKeyEvent(key as string, press as boolean) as boolean
             openNav()
             return true
         end if
-        ' A channel page under the capsule: Back returns to it.
-        if m.channelPage.visible
+        ' A channel or series page under the capsule: Back returns to it.
+        if overlayUp() <> invalid
             m.nav.navHasFocus = false
             focusPage()
             return true

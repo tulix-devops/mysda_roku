@@ -1,12 +1,26 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
   ScAuthTask - the viewer's session, one request per run.
-    kind "signIn"       email + password -> POST /api/login, stores AUTH.authData
-    kind "checkAccess"  POST /api/payments/customer/check-purchase (productId 15)
-    kind "signOut"      deletes AUTH.authData
-  result: { kind, ok, reason, status, access }
-    reason (signIn): "" | "credentials" | "network" | "error"
+    kind "signIn"       email + password -> POST mysda.itulix.com/api/account/login
+                        (return_token), stores AUTH.authData
+    kind "checkAccess"  POST mysda /api/account/check-purchase (productId 15); a
+                        session from the old wchupload sign-in (no issuer) keeps
+                        POST wchupload /api/payments/customer/check-purchase
+    kind "me"           GET mysda /api/account/me (mysda sessions only): name, email
+    kind "signOut"      POST mysda /api/account/logout (mysda sessions), then
+                        deletes AUTH.authData
+    any other kind      does nothing
+  result: { kind, ok, reason, status, access } (+ refused for checkAccess)
+  No checkout call: the owner chose (Q6, 2026-11-23) to send viewers to the
+  web app (apps.mysdatv.com) to pay, not a payment QR on the TV.
+    reason (signIn): "" | "credentials" | "busy" | "network" | "error"
+    reason (me):     "" | "signedOut"
     access (checkAccess): "yes" | "no" | "unauthorized" | "error"
+                          ("unauthorized" only when no session is stored; a
+                          401/403 is "no" and never clears the session)
+    refused (checkAccess): true when the 401/403 message refused the sign-in;
+                          the scene then asks "me", the only call that may end
+                          a session (owner, 2026-11-27)
   The password lives on this Task only; the caller empties its own copy.
 -->
 <component name="ScAuthTask" extends="Task">

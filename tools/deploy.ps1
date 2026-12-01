@@ -21,14 +21,26 @@
 
 .PARAMETER Verify
   Print the built zip's top-level entries before installing.
+
+.PARAMETER Fixtures
+  DEV ONLY (T26, 2026-11-25): "http://<pc-ip>:<port>". Adds
+  sc_fixture_base=<that> to the PACKAGED manifest (the repo's manifest is not
+  touched), so a sideloaded build reads films and series from the fixture
+  server (docs/team/tasks/2026-11-25-mysda-api-1-5/tools/fixture-server.js).
+  The app honours it only when sideloaded (roAppInfo.IsDev). Never use it
+  for a build that leaves this desk.
 #>
 [CmdletBinding()]
 param(
     [string]$Target,
     [string]$Password,
     [switch]$Verify,
-    [switch]$PackageOnly
+    [switch]$PackageOnly,
+    [string]$Fixtures
 )
+if ($Fixtures -and $Fixtures -notmatch '^http://[0-9]{1,3}([.][0-9]{1,3}){3}:[0-9]{2,5}$') {
+    throw "-Fixtures must look like http://192.168.1.10:8787"
+}
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '_curlauth.ps1')
@@ -66,7 +78,10 @@ $Include = @(
 
 $outDir = Join-Path $root 'out'
 if (-not (Test-Path $outDir)) { New-Item -ItemType Directory -Path $outDir -Force | Out-Null }
-$zipPath = Join-Path $outDir 'mysdatv.zip'
+# A fixtures build never takes the release zip's name (review S1).
+$zipName = 'mysdatv.zip'
+if ($Fixtures) { $zipName = 'mysdatv-FIXTURES-dev-only.zip' }
+$zipPath = Join-Path $outDir $zipName
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 
 $files = New-Object System.Collections.Generic.List[string]
@@ -100,9 +115,17 @@ try {
         $rel = $f.Substring($root.Length + 1).Replace('\', '/')
         $entry = $zip.CreateEntry($rel)
         $es = $entry.Open()
-        $fs = [System.IO.File]::OpenRead($f)
-        $fs.CopyTo($es)
-        $fs.Close(); $es.Close()
+        if ($rel -eq 'manifest' -and $Fixtures) {
+            $text = [System.IO.File]::ReadAllText($f).TrimEnd() + "`nsc_fixture_base=$Fixtures`n"
+            $bytes = [System.Text.Encoding]::ASCII.GetBytes($text)
+            $es.Write($bytes, 0, $bytes.Length)
+            Write-Host "FIXTURES ON (dev only): sc_fixture_base=$Fixtures" -ForegroundColor Yellow
+        } else {
+            $fs = [System.IO.File]::OpenRead($f)
+            $fs.CopyTo($es)
+            $fs.Close()
+        }
+        $es.Close()
     }
 } finally { $zip.Dispose() }
 

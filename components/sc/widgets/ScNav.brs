@@ -1,9 +1,10 @@
 sub init()
     ScEnsureGlobals()
     m.t = ScTheme()
-    m.names = ["home", "channels", "radio", "catchup", "churches", "account"]
-    m.labels = ["Home", "Channels", "Radio", "Catch-up", "Churches", "Account"]
-    m.glyphs = ["nav_home", "nav_channels", "nav_radio", "nav_catchup", "nav_churches", "nav_account"]
+    ' Movies & Series right after Catch-up (owner, 2026-11-25, T26).
+    m.names = ["home", "channels", "radio", "catchup", "movies", "churches", "account"]
+    m.labels = ["Home", "Channels", "Radio", "Catch-up", "Movies & Series", "Churches", "Account"]
+    m.glyphs = ["nav_home", "nav_channels", "nav_radio", "nav_catchup", "nav_movies", "nav_churches", "nav_account"]
     m.focusIndex = 0
     m.closedW = 104
     m.openW = 330
@@ -52,7 +53,8 @@ sub init()
         label = m.labelsGroup.createChild("Label")
         label.text = m.labels[i]
         label.translation = [90, i * 84]
-        label.width = 200
+        ' 224 px to the plate's edge; "Movies & Series" is 207 at Bold 27.
+        label.width = 220
         label.height = 72
         label.vertAlign = "center"
         label.font = ScFont(m.t.fBold, 27)

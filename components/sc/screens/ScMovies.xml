@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  ScMovies - Movies & Series, its own capsule destination right after
+  Catch-up (owner, 2026-11-25, T26 rework: "Movies and series Must be In
+  separate tab"). Two rows from mysda.itulix.com (API 1.5.0): "Movies"
+  (GET /api/public/films; OK plays the film) and "Series"
+  (GET /api/public/series; OK opens its page of seasons and episodes,
+  ScSeries). A row with nothing in it is left out.
+
+  With neither (m.global.filmsState):
+    loading  "Loading movies and series..."
+    empty    "No movies or series yet" and when they will show
+    failed   "Couldn't reach mySDAtv" and a focusable Try again pill; the
+             lists are also asked again each time the page shows.
+  Focus: the rows, else the Try again pill; Left opens the capsule (scene).
+-->
+<component name="ScMovies" extends="Group">
+  <interface>
+    <field id="active" type="boolean" onChange="onActive" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/ScGlobals.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScTheme.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScMetrics.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScTime.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScData.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScBrand.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScUi.brs" />
+  <script type="text/brightscript" uri="pkg:/components/sc/screens/ScMovies.brs" />
+  <children>
+    <Label id="title" text="" />
+    <Label id="subtitle" text="" />
+    <RowList id="rows" />
+    <Label id="note" text="" translation="[184, 220]" width="1500" height="40" vertAlign="center" />
+    <Label id="body" text="" translation="[184, 268]" width="1100" height="80" wrap="true" />
+    <!-- Focusable on its own: setFocus on the page while a child holds it
+         is a no-op (knowledge/dev-roku/setfocus-on-ancestor-does-not-reclaim). -->
+    <Group id="retry" translation="[184, 380]" focusable="true" visible="false" />
+  </children>
+</component>

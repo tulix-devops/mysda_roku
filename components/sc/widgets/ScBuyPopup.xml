@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  ScBuyPopup - "Buy + pass" for a paid movie or episode (owner, 2026-11-25,
+  T26; mySDA API 1.6.0). Opened by the scene when GET /api/films/{slug}/play
+  refuses (401 sign in, 403 not bought). The reference for every mySDAtv TV
+  (Flutter TVs and Apple TV match it: docs/team/knowledge/
+  mysdatv-api-1-5-contract.md, "Buy popup").
+
+  The page dims; a panel holds, top to bottom:
+    title   the movie, or "<series> · S1 E2"
+    body    what to do (one or two lines)
+    cards   one or two ScQrCards side by side, the code drawn on the device:
+            "Buy this movie" / "Buy the series" + its price (only when it is
+            sold alone), and "Movies pass" + "$10/month"
+    buttons "Check payment" | "Not now"  (403)
+            "Log in" | "Not now"         (401)
+    status  under the buttons, its own row (kept when empty)
+  Check payment asks /play again; the popup is NOT rebuilt - only the status
+  line changes ("Checking payment...", "Not paid yet...") until /play says
+  yes and the scene closes it to play.
+  Left / Right move, OK answers, Back = Not now. Modal: it eats every key.
+-->
+<component name="ScBuyPopup" extends="Group">
+  <interface>
+    <!-- { title, body, cards: [{ kicker, title, body, url }], buttons: [..],
+         actions: [..] (one per button: "check" | "login" | "close") } -->
+    <field id="spec" type="assocarray" alwaysNotify="true" onChange="onSpec" />
+    <!-- "" | "checking" | "notPaid" | "network" | "error" -->
+    <field id="status" type="string" onChange="onStatus" />
+    <!-- { action } on OK; { action: "close" } on Back. -->
+    <field id="answer" type="assocarray" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/ScGlobals.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScTheme.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScMetrics.brs" />
+  <script type="text/brightscript" uri="pkg:/components/sc/widgets/ScBuyPopup.brs" />
+  <children>
+    <Rectangle id="dim" width="1920" height="1080" />
+    <Group id="panelGroup">
+      <Poster id="shadow" uri="" />
+      <Poster id="panel" uri="" />
+      <Label id="title" text="" wrap="false" ellipsisText="..." height="52" vertAlign="center" />
+      <Label id="body" text="" wrap="true" maxLines="2" height="80" lineSpacing="4" />
+      <Group id="cards" />
+      <Group id="buttons" />
+      <Label id="status" text="" height="60" vertAlign="top" wrap="true" maxLines="2" lineSpacing="2" />
+    </Group>
+  </children>
+</component>

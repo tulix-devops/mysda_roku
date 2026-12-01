@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  ScFilmTask - mysda.itulix.com films and series (T16, T26: spec 1.6.0).
+    kind "list"    GET /api/public/films (every page) -> list: one ContentNode
+                   per film { title, description, scSlug, scYear, scGenre,
+                   scPoster, scDur, scAccess FREE|PAID, scPrice (cents, -1 =
+                   none: free or only in the Movies pass), scHls (FREE only),
+                   scPage, scBuy (PAID: the buy page, a QR) }
+    kind "series"  GET /api/public/series (every page) -> list: one ContentNode
+                   per series { title, description, scSlug, scYear, scGenre,
+                   scPoster, scSeasons, scEpisodes, scPage, scAccess, scPrice,
+                   scBuy }
+                   Both list kinds also set result { ok, status }: ok = every
+                   page asked for answered 200 with its list.
+    kind "seriesDetail"  GET /api/public/series/{film.scSlug} -> result:
+                   { ok, status, gen, seasons: [{ season, count }] }
+                   (seasons with episodes only, in the API's order)
+    kind "episodes"  GET /api/public/series/{film.scSlug}/episodes?season=
+                   &page= -> list: one ContentNode per episode, in watching
+                   order { title, description, url (hls_url; "" when PAID),
+                   scSlug, scSeason, scEpisode, scEpShort "S1 E3", scLine,
+                   scStart 0, scEnd (length), scRec "ep-<slug>", scStream "",
+                   scThumb, scAccess, scBuy, scBuyPrice (the series' price),
+                   scSeriesTitle }
+                   and result { ok, status, gen, season, asked (the page
+                   requested), page, pages, total }
+    kind "play"    GET /api/films/{slug}/play?format=json for film (a film
+                   or an episode) -> result:
+                   { ok, reason "" | "signIn" (401) | "buy" (403) | "missing"
+                     (404) | "lockOff" (503) | "network" | "error", status,
+                     url, gen, hadToken, buyUrl, passUrl, passPrice }
+                   hadToken = the stored mysda session's token went with it
+                   (a 401 then makes the scene ask /account/me; nothing is
+                   cleared here). buyUrl / passUrl: validated mysda addresses
+                   for the popup's QR codes ("" = none).
+  film: the film (play) or the series (seriesDetail, episodes). Every list
+  goes to ScCatalogBase(): mysda, or the dev fixture server (ScFixtureBase).
+  `done` is set last.
+-->
+<component name="ScFilmTask" extends="Task">
+  <interface>
+    <field id="kind" type="string" />
+    <field id="film" type="node" />
+    <field id="gen" type="integer" />
+    <field id="season" type="integer" />
+    <field id="page" type="integer" value="1" />
+    <field id="list" type="node" />
+    <field id="result" type="assocarray" />
+    <field id="done" type="boolean" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/ScTime.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScData.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScNet.brs" />
+  <script type="text/brightscript" uri="pkg:/components/sc/tasks/ScFilmTask.brs" />
+</component>

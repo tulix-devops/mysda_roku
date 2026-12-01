@@ -4,7 +4,7 @@
   (owner, 2026-11-19; contract docs/team/tasks/2026-11-19-public-api-churches/api-contract.md):
 
     GET https://mysda.itulix.com/api/public/churches?page=&per_page=&state=
-    -> { churches: [{ name, state, city, description, youtube_url, image_url }],
+    -> { churches: [{ name, state, city, description, page_url, ... }],
          states:   [{ state, churches }],          (all states, whatever the filter)
          paging:   { page, per_page, total, pages } }
 

@@ -51,8 +51,11 @@ function cleanName(raw as string) as string
     return s.Trim()
 end function
 
-' Untrusted data: trimmed; a row with no name or no link is dropped (the
-' screen still checks the link's scheme and host before it makes a code).
+' Untrusted data: trimmed; a row with no name is dropped. The link is the
+' church's website page, page_url (owner, 2026-11-25), kept only when it is
+' a plain https://mysda.itulix.com/churches/<slug> address, else "" (the
+' panel then says "No link for this church"). youtube_url and embed_url are
+' never read: no YouTube in the app.
 function build(out as object, json as object) as boolean
     pg = json.paging
     out.scPage = Int(Val(ScStr(pg.page)))
@@ -72,8 +75,9 @@ function build(out as object, json as object) as boolean
     for each c in json.churches
         if type(c) = "roAssociativeArray"
             name = cleanName(ScStr(c.name))
-            link = ScStr(c.youtube_url).Trim()
-            if name <> "" and link <> ""
+            link = ScStr(c.page_url).Trim()
+            if not ScChurchPageOk(link) then link = ""
+            if name <> ""
                 n = out.createChild("ContentNode")
                 n.title = name
                 n.addFields({ scCity: ScStr(c.city).Trim(), scLink: link, scState: ScStr(c.state).Trim() })

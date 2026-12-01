@@ -510,23 +510,14 @@ sub showChurch()
     if place <> "" then place = place + ", "
     m.placeLabel.text = place + c.scState
     link = c.scLink
-    ' Only a web link becomes a code, and the hint goes by the link's HOST,
-    ' never by a word anywhere in it (review S1: "phish.example/?youtube.com"
-    ' must not read "watch on YouTube").
-    ' The cross-platform contract (api-contract.md, rule 5): only an https
-    ' link on YouTube or Facebook becomes a code; anything else reads "No
-    ' link for this church" (review S1; all 237 pass today).
-    l = LCase(link)
-    if Left(l, 8) <> "https://" then link = ""
-    host = hostOf(link)
+    ' The code is the church's page on the website (owner, 2026-11-25: page
+    ' urls as the QR codes; the page plays the church's YouTube there, never
+    ' inside the app). Only a plain https://mysda.itulix.com/churches/<slug>
+    ' address becomes a code (ScChurchPageOk); anything else reads "No link
+    ' for this church" (237 of 237 pass, 2026-11-25).
+    if not ScChurchPageOk(link) then link = ""
     where = ""
-    if hostIs(host, "youtube.com") or host = "youtu.be"
-        where = "Scan with your phone's camera to watch on YouTube"
-    else if hostIs(host, "facebook.com")
-        where = "Scan with your phone's camera to watch on Facebook"
-    else
-        link = ""
-    end if
+    if link <> "" then where = "Scan with your phone to open the church's page"
     m.hintLabel.text = where
     shown = link
     for each pre in ["https://", "http://", "www."]
@@ -567,41 +558,12 @@ sub onQrTimer()
     drawQr(m.qrPending)
 end sub
 
-' "https://user@www.youtube.com:443/c/x?y" -> "www.youtube.com"; "" for no
-' link. In a browser's order: the authority ends at the first / \ ? or #
-' (browsers read \ as /), then the user part ends at its LAST @, then the
-' port goes (review-2: "youtube.com:443@evil.example", "evil.example\.youtube.com").
-function hostOf(link as string) as string
-    l = LCase(link)
-    p = Instr(1, l, "://")
-    if p = 0 then return ""
-    rest = Mid(l, p + 3)
-    for each stopAt in ["/", "\", "?", "#"]
-        e = Instr(1, rest, stopAt)
-        if e > 0 then rest = Left(rest, e - 1)
-    end for
-    a = Instr(1, rest, "@")
-    while a > 0
-        rest = Mid(rest, a + 1)
-        a = Instr(1, rest, "@")
-    end while
-    e = Instr(1, rest, ":")
-    if e > 0 then rest = Left(rest, e - 1)
-    return rest
-end function
-
-' The host is the domain or one of its subdomains.
-function hostIs(host as string, domain as string) as boolean
-    if host = domain then return true
-    return Right(host, Len(domain) + 1) = "." + domain
-end function
-
 ' The code as one Rectangle per run of dark modules in a row, with a
 ' 4-module quiet zone. Module size, the code's offset in the plate and the
 ' panel's own position are all multiples of 3 plane px, so the code lands on
 ' whole pixels on a 720p screen too (2/3 scale).
 ' The cache holds each link's runs ([x, y, length]), not its matrix, up to
-' 24 links; its keys are case-sensitive (YouTube channel ids are; review
+' 24 links; its keys are case-sensitive (links can differ by case only; review
 ' C2, C3).
 sub drawQr(link as string)
     if m.qrFor = link or link = "" then return

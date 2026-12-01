@@ -113,9 +113,15 @@ end sub
 
 ' --------------------------------------------------------------- content --
 
+' 3ABN, found by its stream: since T16 the list follows the operators' order
+' on mysda.itulix.com (3ABN Proclaim first today), and Home stays on 3ABN.
+' The first channel only when 3ABN is not in the list.
 function featured() as dynamic
     tv = m.global.catTv
     if tv = invalid or tv.getChildCount() = 0 then return invalid
+    for each ch in ScChildren(tv)
+        if ch.scStream = "3abn2_live" then return ch
+    end for
     return tv.getChild(0)
 end function
 
@@ -162,6 +168,7 @@ sub rebuild()
     end for
     series = seriesRowItems()
     m.seriesShown = (series.count() > 0)
+    ' Films and series have their own destination, Movies & Series (owner, 2026-11-25).
 
     ScApplyRows(m.rows, [
         { title: "On now", items: onNow, w: 384, h: 292, gap: 96 },

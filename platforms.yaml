@@ -1,0 +1,8 @@
+# Platform readiness declared by the team. Read by tools/portfolio-report.
+# status: dev | verified | submitted | live | retired
+platforms:
+  roku:
+    status: verified
+    verified: 2026-11-25
+    verified-on: Roku Express 3960X, OS 16.0.4 (device)
+    note: production-latest + T26 (mySDA API 1.5.0/1.6.0 - Movies & Series in their own tab after Catch-up, paid items via /play with the buy popup and price tags, church page_url QRs, Account QR cards from the API); paid states from local fixtures plus the live 401 (no signed-in account tried)

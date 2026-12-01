@@ -211,6 +211,11 @@ sub ScActivate(card as dynamic)
         if card.scRef <> invalid then m.global.playItem = ScLiveItem(card.scRef)
     else if a = "channel"
         if card.scRef <> invalid then m.global.openChannel = card.scRef
+    else if a = "film"
+        if card.scRef <> invalid then m.global.openFilm = card.scRef
+    else if a = "series2"
+        ' An API series (the Series row of Movies & Series, T26): its own page.
+        if card.scRef <> invalid then m.global.openSeries = card.scRef
     else if a = "catchup"
         p = card.scRef
         if p = invalid then return

@@ -82,7 +82,11 @@ sub rebuild()
         earlierCards.push(n)
     end for
 
-    rows = [{ title: "Earlier today · every channel, newest first", items: earlierCards, w: 318, h: 219, gap: 90 }]
+    ' Movies and Series are their own destination (ScMovies; owner,
+    ' 2026-11-25).
+    rows = [
+        { title: "Earlier today · every channel, newest first", items: earlierCards, w: 318, h: 219, gap: 90 }
+    ]
     ' Series: most recorded first, across the loaded channels.
     seriesSorted = sortSeries(seriesAll)
     k = 0

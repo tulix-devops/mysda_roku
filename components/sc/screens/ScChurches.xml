@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
   ScChurches - the SDA church directory (the Android apps' "YT" tab), but
-  with no player: each church's link is a QR code to scan with a phone
+  with no player: each church's website page (page_url, owner 2026-11-25) is a QR code to scan with a phone; no YouTube in the app
   (owner, 2026-11-18; plan docs/team/tasks/2026-11-18-churches-qr/plan.md).
 
   Three columns: the states (name + count), the focused state's churches

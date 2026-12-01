@@ -23,6 +23,30 @@ sub ScEnsureGlobals()
     m.global.addField("catRadio", "node", false)    ' Radios (10)
     ' Bumped once per catalogue feed that lands (or fails).
     m.global.addField("catVersion", "integer", true)
+    ' -- films (ScFilmTask, mysda.itulix.com /api/public/films), after boot ---
+    m.global.addField("catFilms", "node", false)
+    m.global.addField("filmsVersion", "integer", true)
+    ' Open a film (a node from catFilms): free plays, paid asks /play first.
+    m.global.addField("openFilm", "node", true)
+    ' -- series (ScFilmTask kind "series", /api/public/series), after boot ----
+    ' Shown with the films on Movies & Series, their own capsule destination
+    ' (owner, 2026-11-25). filmsVersion is bumped once both lists answered.
+    m.global.addField("catSeries", "node", false)
+    ' Where the two lists stand: "" or "loading" | "ok" (something to show) |
+    ' "empty" (both answered with none) | "failed" (none, and a call failed).
+    m.global.addField("filmsState", "string", false)
+    ' Bumped to ask both lists again (Movies & Series' Try again).
+    m.global.addField("filmsRetry", "integer", true)
+    ' Open a series' page (a node from catSeries) over the current screen.
+    m.global.addField("openSeries", "node", true)
+    ' The Account QR cards (GET /api/public/account-qrs, ScSiteTask, T26):
+    ' { items: [{ label, title, body, png }] } in the API's order, each
+    ' checked; items [] = none or not loaded. Account and Log in show them.
+    m.global.addField("accountQrs", "assocarray", false)
+    ' mysda.itulix.com /api/public/settings, checked (ScSiteTask): phone,
+    ' phoneUS, email, passPrice, appUrl - each only when present
+    ' and valid.
+    m.global.addField("siteSettings", "assocarray", false)
 
     ' -- schedules (ScScheduleTask), lazy, per channel -------------------------
     ' A ContentNode whose children are one schedule node per stream id
@@ -36,7 +60,7 @@ sub ScEnsureGlobals()
     m.global.addField("schedLast", "string", false)
 
     ' -- navigation requests (the scene observes) -----------------------------
-    ' A capsule destination by name: home | channels | radio | catchup | account
+    ' A capsule destination by name: home | channels | radio | catchup | movies | churches | account
     m.global.addField("openScreen", "string", true)
     ' Open a channel's page (a catalogue channel node).
     m.global.addField("openChannel", "node", true)

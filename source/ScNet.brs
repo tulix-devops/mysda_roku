@@ -1,18 +1,45 @@
 ' ============================================================================
 ' ScNet.brs - HTTP and the stored session, for Task threads only.
 '
-' Endpoints are the ones the build already used (context-brief.md, 2026-10-25):
+' Endpoints (T16, 2026-11-23: mysda.itulix.com wherever its API has them):
 '   catalogue     GET  https://sda.wchupload.tulix.net/api/content/{8,9,10}/list?limit=200
+'                      (streams; mysda has none) + GET mysda /api/public/channels
+'                      for the operators' order and names (ScFeedTask)
 '   schedule      GET  <dvr_url> = https://livetv.mysdatv.com/api/getdvr.php?id=<stream>
-'   sign-in       POST https://sda.wchupload.tulix.net/api/login
-'   catch-up      POST https://sda.wchupload.tulix.net/api/payments/customer/check-purchase
+'   sign-in       POST https://mysda.itulix.com/api/account/login  (was wchupload /login)
+'   catch-up      POST https://mysda.itulix.com/api/account/check-purchase; a session
+'                      from the old wchupload sign-in keeps
+'                      POST https://sda.wchupload.tulix.net/api/payments/customer/check-purchase
+'   account       GET  mysda /api/account/me, POST mysda /api/account/logout
+'   films         GET  mysda /api/public/films, GET mysda /api/films/{slug}/play
+'   series        GET  mysda /api/public/series, /api/public/series/{slug},
+'                      /api/public/series/{slug}/episodes?season=N (T26, spec 1.5.0)
+'   settings      GET  mysda /api/public/settings,
+'                      /api/public/account-qrs (the Account QR cards, T26;
+'                      they replace the /api/public/donate lookup)
+'   churches      GET  mysda /api/public/churches (ScChurchTask)
 ' The session is registry AUTH/authData, the SAME JSON record the old build
 ' wrote (LoginScreenApi.SaveAuthData), so a viewer already signed in stays
-' signed in across the redesign.
+' signed in across the redesign. issuer "mysda" marks a token from the new
+' sign-in; a record without it came from wchupload.
 ' ============================================================================
 
 function ScApiBase() as string
     return "https://sda.wchupload.tulix.net/api"
+end function
+
+' mysda.itulix.com, the new public API (spec 1.1.0). Its /account/* calls
+' pass through to the same account service as ScApiBase().
+function ScMysdaBase() as string
+    return "https://mysda.itulix.com/api"
+end function
+
+' Where the films and series lists come from: mysda, or on a sideloaded
+' dev build with fixtures on, the fixture server (ScFixtureBase, T26).
+function ScCatalogBase() as string
+    f = ScFixtureBase()
+    if f <> "" then return f + "/api"
+    return ScMysdaBase()
 end function
 
 ' One request, waited on with a timeout. Returns { code, body }: code is the
@@ -37,14 +64,32 @@ function ScHttp(method as string, url as string, body as string, headers as obje
         req.SetRequest(method)
         sent = req.AsyncPostFromString(body)
     end if
-    if not sent then return { code: -1, body: "" }
+    if not sent then return { code: -1, body: "", headers: [] }
     msg = wait(timeoutMs, port)
     if type(msg) = "roUrlEvent"
-        return { code: msg.GetResponseCode(), body: msg.GetString() }
+        return { code: msg.GetResponseCode(), body: msg.GetString(), headers: msg.GetResponseHeadersArray() }
     end if
     req.AsyncCancel()
-    return { code: 0, body: "" }
+    return { code: 0, body: "", headers: [] }
 end function
+
+' The FIRST Location in a response chain, "" if none. roUrlTransfer follows
+' 30x itself and has no switch to stop it; GetResponseHeadersArray holds
+' every hop's headers, so the first hop's Location is still readable after
+' the follow (knowledge/dev-roku/urltransfer-follows-redirects-and-forwards-
+' custom-headers). The key match is exact, so content-location never counts.
+function ScFirstLocation(headers as dynamic) as string
+    if type(headers) <> "roArray" then return ""
+    for each h in headers
+        if type(h) = "roAssociativeArray"
+            for each k in h
+                if LCase(k) = "location" then return ScStr(h[k]).Trim()
+            end for
+        end if
+    end for
+    return ""
+end function
+
 
 ' ------------------------------------------------------------- session --
 
@@ -85,12 +130,44 @@ sub ScWriteAuth(d as object)
         customerName: name,
         customerLastname: lastname,
         customerId: cid,
-        sessionToken: session
+        sessionToken: session,
+        issuer: "mysda"
     }
     sec = CreateObject("roRegistrySection", "AUTH")
     sec.Write("authData", FormatJson(rec))
     sec.Flush()
 end sub
+
+' GET /account/me's Customer {id,name,lastname,email,...} over the stored
+' record's copy; the token and expiry stay as they are.
+' Only onto the session that asked (token): a newer sign-in is left alone.
+sub ScUpdateAuthCustomer(c as object, token as string)
+    sec = CreateObject("roRegistrySection", "AUTH")
+    if not sec.Exists("authData") then return
+    rec = ParseJson(sec.Read("authData"))
+    if type(rec) <> "roAssociativeArray" or ScStr(rec.accessToken) <> token then return
+    if ScStr(c.email) <> "" then rec.customerEmail = ScStr(c.email)
+    rec.customerName = ScStr(c.name)
+    rec.customerLastname = ScStr(c.lastname)
+    if c.id <> invalid then rec.customerId = c.id
+    sec.Write("authData", FormatJson(rec))
+    sec.Flush()
+end sub
+
+' Ends the stored session only if it is still the one a refused request
+' used: a sign-in that landed while the request was out must survive
+' (review C5).
+sub ScClearAuthIfToken(token as string)
+    cur = ScReadAuth()
+    if cur <> invalid and cur.accessToken = token then ScClearAuth()
+end sub
+
+' True for a record written by the mysda sign-in (T16). A record from the
+' old wchupload sign-in has no issuer: whether mysda accepts its token was
+' never measured, so it keeps the old wchupload calls (review C1).
+function ScAuthIsMysda(auth as dynamic) as boolean
+    return auth <> invalid and ScStr(auth.issuer) = "mysda"
+end function
 
 sub ScClearAuth()
     sec = CreateObject("roRegistrySection", "AUTH")

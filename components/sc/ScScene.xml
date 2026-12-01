@@ -35,9 +35,12 @@
       <ScChannels id="channels" visible="false" />
       <ScRadio    id="radio"    visible="false" />
       <ScCatchup  id="catchup"  visible="false" />
+      <ScMovies   id="movies"   visible="false" />
       <ScChurches id="churches" visible="false" />
       <ScAccount  id="account"  visible="false" />
       <ScChannel  id="channelPage" visible="false" />
+      <!-- A series' seasons and episodes, opened from Movies & Series (T26). -->
+      <ScSeries   id="seriesPage" visible="false" />
     </Group>
 
     <!-- The page dims under ONE ground-coloured layer while the capsule is
@@ -64,6 +67,8 @@
     <ScNav id="nav" />
     <!-- Before the modals: a dialog raised during playback paints over it. -->
     <Group id="playerHost" />
+    <!-- Over the player and the pages, under the dialog (T26, API 1.6.0). -->
+    <ScBuyPopup id="buy" visible="false" />
     <ScDialog id="dialog" visible="false" />
     <ScSignIn id="signin" visible="false" />
   </children>
