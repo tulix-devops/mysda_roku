@@ -1,0 +1,32 @@
+churches p1 200 application/json cache=public, max-age=60 cors=* top=churches,states,paging paging={"page":1,"per_page":50,"total":237,"pages":5} states=42 row keys=name,state,city,description,youtube_url,image_url
+  first row {"name":"Birmingham First SDA Church","state":"Alabama","city":"Birmingham","description":null,"youtube_url":"https://www.youtube.com/channel/UCGtqeJV-eeG2o5IzrHKcmmg","image_url":null}
+  biggest state {"state":"California","churches":36} state sum 237
+churches past end page=8 200 paging={"page":5,"per_page":50,"total":237,"pages":5} rows=37 first=Église Adventiste du Septième jour de Marseille Saint-Tronc
+churches per_page=7 200 paging={"page":1,"per_page":50,"total":237,"pages":5}
+churches state=California 200 paging={"page":1,"per_page":100,"total":36,"pages":1} rows=36 states in resp=42
+churches state lower 200 paging={"page":1,"per_page":50,"total":36,"pages":1}
+churches state=Nowhere 200 paging={"page":1,"per_page":50,"total":0,"pages":1} rows=0
+churches page=0 200 {"page":1,"per_page":50,"total":237,"pages":5}
+churches page=abc 200 {"page":1,"per_page":50,"total":237,"pages":5}
+churches walk rows=237 image_url set=0 description set=0 no link=0 phone in name=3 hosts={"youtube.com":236,"facebook.com":1}
+content 200 application/json cache=no-cache len=24780 top=channels,products,people,faqs,settings settings keys=phone,phoneHref,phoneUS,phoneUSHref,email,salesEmail,links.app,links.donate,links.crypto,shop.us_shipping,movies.pass_price links=undefined
+  content.channels 50 row keys=name,meta,category,logo_url logo=/assets/img/channels/3abn2_pro_live-web.png
+films 200 top=films,paging paging={"page":1,"per_page":100,"total":0,"pages":1}
+donate 200 cache=public, max-age=60 top=card_url,crypto_url,page_url 
+  donate {"card_url":"https://donate.stripe.com/00wcMXfDa4FLbuybG37ok00","crypto_url":"https://www.every.org/mysdatv?donateTo=mysdatv#/donate/crypto","page_url":"https://mysda.itulix.com/donate"}
+settings 200 cache=public, max-age=60 top=settings 
+  settings.links  keys=phone,phoneHref,phoneUS,phoneUSHref,email,salesEmail,links.app,links.donate,links.crypto,ach.bank,ach.routing,ach.account,shop.us_shipping,movies.pass_price
+channels?per_page=100 200 cache=public, max-age=60 top=channels,paging paging={"page":1,"per_page":100,"total":50,"pages":1} row keys=slug,name,meta,category,logo_url
+  channels sample {"slug":"3abn-proclaim","name":"3ABN Proclaim","meta":"Television","category":"television","logo_url":"https://mysda.itulix.com/assets/img/channels/3abn2_pro_live-web.png"} n=50
+products 200 cache=public, max-age=60 top=products,paging paging={"page":1,"per_page":50,"total":6,"pages":1} row keys=id,name,kicker,price_cents,description_html,note,image_url,featured,in_stock
+people 200 cache=public, max-age=60 top=people,paging paging={"page":1,"per_page":50,"total":4,"pages":1} row keys=name,role,memorial,photo_url
+faqs 200 cache=public, max-age=60 top=faqs,paging paging={"page":1,"per_page":50,"total":23,"pages":1} row keys=question,answer_html,topic
+channels?category=bogus 400 cache=null top=error 
+   {"error":{"code":"BAD_PARAMETER","message":"category must be one of: television, languages, radio"}}
+wchupload cat 8 206 top=statusCode,message,data,links,meta items=24 item keys=id,parentId,typeId,type,statusId,productId,countryId,season,episode,title,description,details,seo,images,sources,audiences,product,seasons,attributes,startsAt,endsAt,isPermanent,createdAt,updatedAt,live,dvr_url
+wchupload cat 9 206 top=statusCode,message,data,links,meta items=16 item keys=id,parentId,typeId,type,statusId,productId,countryId,season,episode,title,description,details,seo,images,sources,audiences,product,seasons,attributes,startsAt,endsAt,isPermanent,createdAt,updatedAt,live,dvr_url
+wchupload cat 10 206 top=statusCode,message,data,links,meta items=10 item keys=id,parentId,typeId,type,statusId,productId,countryId,season,episode,title,description,details,seo,images,sources,audiences,product,seasons,attributes,startsAt,endsAt,isPermanent,createdAt,updatedAt,live,dvr_url
+dvr_url found in catalogue: https://livetv.mysdatv.com/api/getdvr.php?id=3abn2_live
+getdvr 200 application/json len=370993 top=id,starttime,endtime,duration,title,descr,thumb,stream,downloadurl,downloadsize
+old getfavoritechurch.php 200 len=35842
+openapi 200 version=1.1.0 cache=public, max-age=60

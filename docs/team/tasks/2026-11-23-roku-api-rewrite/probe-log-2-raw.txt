@@ -1,0 +1,176 @@
+11-23 17:25:49.200 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(621 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels)
+[ScFeedTask] lang <-  206 ( 16 channels)
+[ScFeedTask] tv <-  206 ( 24 channels)
+11-23 17:25:51.115 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+[ScProbe] no stored session (registry AUTH/authData missing or expired) - sign in first
+11-23 17:25:51.204 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2202 ms : 2048 ms)
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 38 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8
+[ScQrCard] https://www.mysdatv.com/ drawn in  103 ms
+[ScQrCard] https://www.mysdatv.com/mysdatv-donation-page drawn in  163 ms
+[ScQrCard] https://www.mysdatv.com/ drawn in  88 ms
+[ScQrCard] https://www.mysdatv.com/mysdatv-donation-page drawn in  155 ms
+[ScAuthTask] signIn <-  200 statusCode=200 message=success
+[ScScene] auth signIn ok=true reason= status= 200
+[ScProbe] stored session: issuer mysda, accessToken len  52, sessionToken present false, hours left  240
+[ScProbe] mysda GET /me with accessToken -> HTTP 200 keys=["statusCode","data","message"] message="success" statusCode=200 data:roAssociativeArray["name","lastname","statusId","email","id","hasPaymentMethod","productId"]
+[ScScene] catch-up access: error ( 500)
+[ScProbe] mysda POST /check-purchase with accessToken -> HTTP 500 keys=["statusCode","errorStackTrace","message"] message="Unknown" statusCode=500
+[ScProbe] wchupload POST check-purchase (control) with accessToken -> HTTP 500 keys=["statusCode","errorStackTrace","message"] message="Unknown" statusCode=500
+[ScProbe] end
+11-23 17:34:48.557 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 21066
+11-23 17:34:48.559 app  [beacon.signal] |AppExitComplete -----------> Duration(256 ms)
+11-23 17:34:48.559 app  [beacon.header] __________________________________________
+11-23 17:34:48.559 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-23 17:34:48.559 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-23 17:34:48.559 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(9 ms)
+11-23 17:34:48.559 app  [beacon.report] |AppSplashComplete ---------> Duration(10 ms)
+11-23 17:34:48.559 app  [beacon.report] |AppCompileInitiate --------> TimeBase(1 ms)
+11-23 17:34:48.559 app  [beacon.report] |AppCompileComplete --------> Duration(43 ms)
+11-23 17:34:48.559 app  [beacon.report] |AppExitInitiate -----------> TimeBase(539879 ms)
+11-23 17:34:48.559 app  [beacon.report] |AppExitComplete -----------> Duration(256 ms)
+11-23 17:34:48.559 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-23 17:34:48.559 app  [beacon.report] |AppLaunchChainComplete ----> Duration(775 ms)
+11-23 17:34:48.559 app  [beacon.footer] __________________________________________
+11-23 17:34:51.374 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-23 17:34:51.374 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-23 17:34:51.379 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(6 ms)
+11-23 17:34:51.388 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 21066
+11-23 17:34:51.395 app  [beacon.signal] |AppSplashComplete ---------> Duration(15 ms)
+11-23 17:34:51.969 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-23 17:34:51.994 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-23 17:34:52.027 sdkl [beacon.signal] |AppCompileComplete --------> Duration(57 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-23 17:34:52.176 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(639 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels)
+[ScFeedTask] lang <-  206 ( 16 channels)
+[ScFeedTask] tv <-  206 ( 24 channels)
+11-23 17:34:54.091 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+[ScProbe] stored session: issuer mysda, accessToken len  52, sessionToken present false, hours left  239
+11-23 17:34:54.176 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2207 ms : 2044 ms)
+[ScScene] catch-up access: error ( 500)
+[ScProbe] mysda GET /me with accessToken -> HTTP 200 keys=["statusCode","data","message"] message="success" statusCode=200 data:roAssociativeArray["name","lastname","statusId","email","id","hasPaymentMethod","productId"]
+[ScProbe] mysda POST /check-purchase with accessToken -> HTTP 500 keys=["statusCode","errorStackTrace","message"] message="Unknown" statusCode=500
+[ScProbe] wchupload POST check-purchase (control) with accessToken -> HTTP 500 keys=["statusCode","errorStackTrace","message"] message="Unknown" statusCode=500
+[ScProbe] end
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 38 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8
+11-23 17:38:45.771 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 21066
+11-23 17:38:45.773 app  [beacon.signal] |AppExitComplete -----------> Duration(109 ms)
+11-23 17:38:45.773 app  [beacon.header] __________________________________________
+11-23 17:38:45.773 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-23 17:38:45.773 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-23 17:38:45.773 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(6 ms)
+11-23 17:38:45.773 app  [beacon.report] |AppSplashComplete ---------> Duration(15 ms)
+11-23 17:38:45.773 app  [beacon.report] |AppCompileInitiate --------> TimeBase(1 ms)
+11-23 17:38:45.773 app  [beacon.report] |AppCompileComplete --------> Duration(57 ms)
+11-23 17:38:45.773 app  [beacon.report] |AppExitInitiate -----------> TimeBase(234290 ms)
+11-23 17:38:45.773 app  [beacon.report] |AppExitComplete -----------> Duration(109 ms)
+11-23 17:38:45.773 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-23 17:38:45.773 app  [beacon.report] |AppLaunchChainComplete ----> Duration(802 ms)
+11-23 17:38:45.773 app  [beacon.footer] __________________________________________
+11-23 17:38:48.709 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-23 17:38:48.714 app  [beacon.signal] |AppCompileInitiate --------> TimeBase(4 ms)
+11-23 17:38:48.717 app  [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-23 17:38:48.725 app  [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-23 17:38:48.728 app  [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-23 17:38:48.745 app  [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 19 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+11-23 17:38:48.747 app  [scrpt.ctx.app.skip] 'dev' v3.5.10: UI entry point found in source/main.brs - compiling nothing else for 'mySDAtv'
+11-23 17:38:48.747 app  [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 1 ms (BCVer:0), thrd 2315
+11-23 17:38:48.747 app  [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-23 17:38:48.801 app  [beacon.signal] |AppCompileComplete --------> Duration(87 ms)
+11-23 17:38:48.835 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-23 17:38:48.835 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-23 17:38:48.845 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(10 ms)
+11-23 17:38:48.845 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 24867
+11-23 17:38:48.912 app  [beacon.signal] |AppSplashComplete ---------> Duration(67 ms)
+11-23 17:38:49.436 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-23 17:38:49.457 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-23 17:38:49.471 sdkl [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-23 17:38:49.474 sdkl [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-23 17:38:49.503 sdkl [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 32 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+BRIGHTSCRIPT: WARNING: unused variable 'd' in function 'scqrremainder' in pkg:/source/ScQr.brs(240)
+Displayed 1 of 1 warnings
+11-23 17:38:49.680 sdkl [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 176 ms (BCVer:0), thrd 24950
+11-23 17:38:49.681 sdkl [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-23 17:38:49.682 sdkl [beacon.signal] |AppCompileComplete --------> Duration(247 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-23 17:38:49.727 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(646 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels)
+[ScFeedTask] tv <-  206 ( 24 channels)
+[ScFeedTask] lang <-  206 ( 16 channels)
+11-23 17:38:51.551 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-23 17:38:51.884 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2448 ms : 2201 ms)
+[ScProbe] redirect test -> HTTP  200 hops(header blocks)= 11 firstLocation=http://192.168.0.109.nip.io:8772/landed body={"landed":true}
+[ScAuthTask] me <-  200
+[ScAuthTask] checkAccess <-  500 message=Unknown
+[ScScene] catch-up access: error ( 500)
+[ScProbe] checkout -> HTTP  200 hops= 40 host=sda.wchupload.tulix.net length= 133 fragmentAt= 0 pathStart=https://sda.wchupload.tulix.net/api/paym
+[ScProbe] stored session: issuer mysda, accessToken len  52, sessionToken present false, hours left  239
+[ScProbe] mysda GET /me with accessToken -> HTTP 200 keys=["statusCode","data","message"] message="success" statusCode=200 data:roAssociativeArray["name","lastname","statusId","email","id","hasPaymentMethod","productId"]
+[ScProbe] mysda POST /check-purchase with accessToken -> HTTP 500 keys=["statusCode","errorStackTrace","message"] message="Unknown" statusCode=500
+[ScProbe] wchupload POST check-purchase (control) with accessToken -> HTTP 500 keys=["statusCode","errorStackTrace","message"] message="Unknown" statusCode=500
+[ScProbe] end
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 38 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8
+11-23 17:40:02.605 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 24867
+11-23 17:40:02.608 app  [beacon.signal] |AppExitComplete -----------> Duration(173 ms)
+11-23 17:40:02.608 app  [beacon.header] __________________________________________
+11-23 17:40:02.608 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-23 17:40:02.609 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-23 17:40:02.609 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(10 ms)
+11-23 17:40:02.609 app  [beacon.report] |AppSplashComplete ---------> Duration(67 ms)
+11-23 17:40:02.609 app  [beacon.report] |AppCompileInitiate --------> TimeBase(0 ms)
+11-23 17:40:02.610 app  [beacon.report] |AppCompileComplete --------> Duration(247 ms)
+11-23 17:40:02.610 app  [beacon.report] |AppExitInitiate -----------> TimeBase(73600 ms)
+11-23 17:40:02.610 app  [beacon.report] |AppExitComplete -----------> Duration(173 ms)
+11-23 17:40:02.611 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-23 17:40:02.611 app  [beacon.report] |AppLaunchChainComplete ----> Duration(893 ms)
+11-23 17:40:02.611 app  [beacon.footer] __________________________________________
+11-23 17:40:05.526 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-23 17:40:05.527 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-23 17:40:05.534 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(9 ms)
+11-23 17:40:05.538 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 24867
+11-23 17:40:05.542 app  [beacon.signal] |AppSplashComplete ---------> Duration(8 ms)
+11-23 17:40:06.134 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-23 17:40:06.148 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-23 17:40:06.180 sdkl [beacon.signal] |AppCompileComplete --------> Duration(46 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-23 17:40:06.326 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(652 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels)
+[ScFeedTask] lang <-  206 ( 16 channels)
+[ScFeedTask] tv <-  206 ( 24 channels)
+11-23 17:40:08.234 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+[ScProbe] redirect test -> HTTP  200 hops(header blocks)= 11 firstLocation=http://192.168.0.109.nip.io:8772/landed body={"landed":true}
+11-23 17:40:08.327 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2193 ms : 2046 ms)
+[ScAuthTask] me <-  200
+[ScAuthTask] checkAccess <-  500 message=Unknown
+[ScScene] catch-up access: error ( 500)
+[ScProbe] checkout -> HTTP  200 hops= 40 host=sda.wchupload.tulix.net length= 133 fragmentAt= 0 pathStart=https://sda.wchupload.tulix.net/api/paym
+[ScProbe] stored session: issuer mysda, accessToken len  52, sessionToken present false, hours left  239
+[ScProbe] mysda GET /me with accessToken -> HTTP 200 keys=["statusCode","data","message"] message="success" statusCode=200 data:roAssociativeArray["name","lastname","statusId","email","id","hasPaymentMethod","productId"]
+[ScProbe] mysda POST /check-purchase with accessToken -> HTTP 500 keys=["statusCode","errorStackTrace","message"] message="Unknown" statusCode=500
+[ScProbe] wchupload POST check-purchase (control) with accessToken -> HTTP 500 keys=["statusCode","errorStackTrace","message"] message="Unknown" statusCode=500
+[ScProbe] end
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 38 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8

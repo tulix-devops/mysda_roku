@@ -64,6 +64,34 @@ wrong: the access check is lenient (S1), and Back from a recording goes to live.
 - Reproduce the row rules and URLs above; resolve S1 with real response bodies first.
 - Roku-specific limits are not requirements: 6 cards (not 7) is a Roku sizing choice.
 
+## SUPERSEDED 2026-11-26: the tab line and Up/Down swap above
+
+Owner, 2026-11-26: a viewer with Catch-up rights sees ONLY the playing channel's
+recordings in the live player; the `RECORDINGS  LIVE CHANNELS` tab line and the
+live-channels row behind Down are removed for them. The late-answer rule changed too:
+a late "yes" is still never applied under a moving hand, but it IS applied once the
+panel hides (and an answer that arrives while the panel is hidden applies at once), so
+a viewer with rights ends on the recordings (except while a stream error keeps the panel
+up). Back from a recording highlights the one opened from the row, not the last one
+watched after Next (the "just watched" wording above is corrected). The cross-TV
+statement is the
+section "Live player: Catch-up rights show that channel's Catch-up" in
+[[mysdatv-api-1-5-contract]].
+
+## SUPERSEDED 2026-11-25: the "QR cards" section above
+
+The two hard-coded cards (www.mysdatv.com targets), the 222 px on-device encode and the
+donate lookup are gone. Cards now come from `/public/account-qrs` with a server PNG;
+see [[mysdatv-api-1-5-contract]] for the layout every TV must match. The Recordings row
+rules above still stand.
+
+## Update 2026-11-23 (supersedes parts of this entry)
+
+The Roku app now signs in on mysda.itulix.com (one token works on both hosts) and
+the donate QR reads `page_url` from the API; the sign-up card points to
+apps.mysdatv.com/register/. check-purchase answers 500 for the owner's subscribed
+account (server fault). Details: [[mysdatv-public-api-churches-contract]].
+
 ## Related
 
 [[mysdatv-church-directory-api]], [[mysdatv-feed-derived-design-rules]], [[on-device-qr-encoder-in-brightscript]], [[keyboard-node-qr-banner-forces-stacked-layout]]

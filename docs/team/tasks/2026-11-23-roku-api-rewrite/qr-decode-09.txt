@@ -1,0 +1,5 @@
+QR decode of screenshots/09-account-donate-qr-from-api.jpg (2026-11-23, jsQR via
+../2026-11-19-live-dvr-login-qr/tools/to-rgba.ps1 + decode-qr.js, crops 164x164):
+  give card (x540,y526): DECODED https://mysda.itulix.com/donate
+  join card (x116,y526): DECODED https://www.mysdatv.com/
+Boot log device-log-5.txt: "[ScSiteTask] donate <- 200 page_url kept: true".

@@ -1,0 +1,32 @@
+﻿11-24 22:24:13.397 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(781 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+11-24 22:24:15.549 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-24 22:24:15.642 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2591 ms : 2289 ms)
+[ScFilmTask] series <-  200 ( 4)
+[ScFilmTask] films <-  200 ( 2)
+[ScSiteTask] settings <-  200 kept  4 values
+[ScFeedTask] order television cached ( 24)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+[ScScheduleTask] 3abn2_pro_live ok=true today= 13 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 20 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 20 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 19 series= 8
+[ScScheduleTask] 3abn2_int_live ok=true today= 17 series= 8
+[ScScheduleTask] 3abn2_kids_live ok=true today= 30 series= 8
+11-24 22:25:02.629 sdkl [beacon.signal] |VODStartInitiate ----------> TimeBase(47383 ms)
+11-24 22:25:02.629 sdkl [beacon.signal] |VODStartComplete ----------> Duration(1889 ms)
+[ScFilmTask] series fixture-chronicles <-  200 ( 2 seasons)
+[ScFilmTask] episodes fixture-chronicles s 1 p 1 <-  200 ( 3; page  1/ 1)
+11-24 22:25:49.116 sdkl [beacon.signal] |VODStartInitiate ----------> TimeBase(94614 ms)
+11-24 22:25:49.116 sdkl [beacon.signal] |VODStartComplete ----------> Duration(1145 ms)
+11-24 22:26:39.108 sdkl [beacon.signal] |VODStartInitiate ----------> TimeBase(144240 ms)
+11-24 22:26:39.109 sdkl [beacon.signal] |VODStartComplete ----------> Duration(1511 ms)
+[ScFilmTask] episodes fixture-chronicles s 2 p 1 <-  200 ( 50; page  1/ 2)
+11-24 22:28:21.366 sdkl [beacon.signal] |VODStartInitiate ----------> TimeBase(246741 ms)
+11-24 22:28:21.366 sdkl [beacon.signal] |VODStartComplete ----------> Duration(1268 ms)
+

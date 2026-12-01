@@ -1,0 +1,80 @@
+# Review: 2026-11-25-mysda-api-1-5 (T26, mySDAtv Roku on mySDA API 1.5.0)
+
+VERDICT: APPROVE
+
+Reviewed: the uncommitted working tree on `production-latest` at HEAD 8563c56 (`git diff` sha256 5e46deb13251e2a94ca50b813fd1bf740db57602daff5630eae1e20ad7aa61dd, plus untracked files), checked against `review-pin.txt` (80 files hashed; 38 lines in `git status --porcelain`). Pin: unchanged for every source file, checked at the start and again before writing. One evidence file changed after dispatch: `fixture-server-log.txt` (see Notes).
+
+Scope: T26's files are the report's "Files changed" list. The files missing from T16's `review-5-pin.txt` status (ScScene.xml, ScAccount.xml, ScSignIn.xml, ScCatchup.*, ScChurches.*, ScChurchTask.*, ScQrCard.*, tools/deploy.ps1) are T26's alone. In the files both tasks touched, I took T26's hunks from the report and read the T16 hunks only as context. I did not re-review T16's settled findings, and T26 broke none of the ones I saw (redirect/first-Location, the film gate's generation, the scoped Bearer).
+
+## Correctness findings
+| # | Severity | File:line | Finding | Suggested fix |
+|---|----------|-----------|---------|---------------|
+| C1 | MED | components/sc/screens/ScSeries.brs:274-289; ScSeries.xml:51 | **Season pills do not scroll.** Pills are laid out from x=184 with no limit. Each pill is about 160 px plus a 20-px gap (ScPill: padding 2 x 0.48h plus the text). From about the 9th season the pills leave the title-safe area, and from the 10th they are off screen. Pressing Right moves `seasonIdx` onto a pill the viewer cannot see, and the row then loads a season with no visible label. The task code accepts seasons 1 to 999 (ScFilmTask.brs:89). | Keep the focused pill in view: slide `seasons.translation.x` so the pill stays inside 184 to 1736, or show a window of pills with a "+N" pill. Test with a fixture series of 12 seasons. |
+| C2 | LOW | components/sc/screens/ScSeries.brs:249-262; components/sc/ScPlayer.brs:707-716 | **Watching episodes back to back stops at the end of the loaded page.** The lookahead runs only on row focus moves and when a page lands. While the player is up nothing moves the focus, so after episode 50 of a 62-episode season the player closes instead of playing 51. This is Decision 6 (pre-approved), but the viewer sees it as "the season ended early". | When OK plays an episode within 8 of the loaded end, call `lookahead()` with that column (or ask the next page whenever an episode starts). The page then lands in the same list that ScPlayer's `findNext` reads. |
+| C3 | LOW | components/sc/screens/ScSeries.brs:182-196, 254 | **A failed later page is silent and gives no way to retry.** The row ends at card 50 while its title says "62 episodes". Right does nothing, and the next request goes out only after a focus move 30 s later. [[list-lookahead-recheck-on-page-land-and-last-page-stop]] says a page-2+ failure the viewer has reached needs a visible state ("Couldn't load more. Press OK to try again."). The quiet retry is right only for a prefetch the viewer has not reached. | When the failed page's viewer is at the last loaded card, show the note with OK to retry. Keep the quiet 30-s retry for the other cases. |
+| C4 | LOW | components/sc/ScScene.brs:506-533 | **The QR retry re-runs the whole ScSiteTask, and a failed settings call on that retry wipes good settings.** Scenario: at boot settings answer 200 and account-qrs answers 500. Thirty seconds later the retry's settings call fails, `out = {}`, and `onSiteDone` writes `m.global.siteSettings = {}`. Help loses the phone numbers and email, and the subscribe host falls back to the default. | In `onSiteDone`, do not overwrite with an empty result (`if res.count() > 0`), or give the retry a kind that asks only `/public/account-qrs`. |
+| C5 | LOW | components/sc/ScScene.brs:685; components/sc/screens/ScAccount.brs:58 | **The text still promises a donation code that the API now controls.** "Or scan the donation code on the Account screen." and "or donate below." were true while T16 drew a fixed give code. Now there are no cards when the API fails, and none if the operators remove or rename the "Scan to give" item. | Build the sentence only when `m.global.accountQrs.items` is not empty, and word it generically ("or scan a code on the Account screen"). Otherwise leave the clause out. |
+| C6 | LOW | components/sc/tasks/ScSiteTask.brs:54; components/sc/widgets/ScQrCard.brs:57 | **The card contract that must match on every TV exists only in Roku code.** The owner's spec is "one card per item" and "identical layout across TV platforms". Roku stops at 3 items (Decision 10), shows `label` in upper case (UCase), asks the PNG at 198 px and narrows three cards to 492 px. A Flutter TV that shows a 4th card or the label as typed will differ. The app knowledge was not updated either: `mysdatv-public-api-churches-contract.md` still says "the donate QR reads page_url from /public/donate" and "drop rows without name or link". T26 replaced both. | Write the cross-TV card contract into `docs/team/knowledge/` (order, the 3-card cap or none, label case, plate and PNG size, the empty and failed states), and mark the /donate and no-link statements as superseded. Hand this to the knowledge-keeper (/learn). |
+| C7 | LOW | components/sc/ScScene.brs:544-573; components/sc/tasks/ScFilmTask.brs:25-45 | **The films and series lists are fetched once, with no retry.** `listAll` returns an empty root on failure as well as on "none", so a Roku whose network comes up late after a cold boot shows no Movies or Series rows for the whole session. Account QRs do get a retry. | Return the status with the list (as `result`) and retry once after 30 s on a non-200, as `onQrsDone` does. |
+| C8 | LOW | components/sc/screens/ScChurches.brs:519 | **The plan wording for AC4 is not followed.** AC4 says the hint tells the viewer that the page plays the church's videos. Decision 11 chose "Scan with your phone to open the church's page". The QR behaviour itself is correct. | The owner should confirm the wording, or use for example "Scan with your phone: the church's page plays its videos". |
+| C9 | LOW | components/sc/screens/ScCatchup.brs:97-101; source/ScUi.brs:84-101 | **The Movies and Series rows are inserted at the TOP, and `ScApplyRows` keeps focus by row index.** If the series list lands while the viewer is on Catch-up (seconds after boot), focus stays at [r, c] but row r is now a different row (the Series row pushes "Earlier today" down). | Before the rebuild, remember the focused row's title and the number of rows added above it, and shift `jumpToRowItem` by that number. Or accept it, since it happens only once after boot. |
+| C10 | LOW | components/sc/screens/ScSeries.brs:198-203 | **A page answer is appended without checking that it is the page asked for.** The API repeats the last page for a page past the end. If the total shrinks between requests (an episode is unpublished), a request for page 2 can come back as page 1 again, and those episodes are appended twice. | Pass the requested page through the result (`out.asked`). Append only when `res.page = asked`, and otherwise set `c.pages = res.pages` and stop. |
+| C11 | LOW | source/ScNet.brs:17; components/sc/widgets/ScQrCard.brs:61-79 | **Dead code and a stale comment.** The endpoint list still names `/api/public/donate`, which is no longer called. ScQrCard's `url` field and on-device encode path (and its ScQr.brs include) have no caller left. | Remove `/public/donate` from the comment. Remove the `url`/`encode` path, or note that it is kept on purpose. |
+
+## Security findings
+| # | Severity | File:line | Finding | Suggested fix |
+|---|----------|-----------|---------|---------------|
+| S1 | LOW | tools/deploy.ps1:41-43, 115-119 | **A fixtures build can be packaged as a release.** `-Fixtures` works together with `-PackageOnly` and writes the same `out/mysdatv.zip` as a normal build. The key is harmless in a store install, because `ScFixtureBase` honours it only when `roAppInfo.IsDev()`. But the zip, or a device Packager run on a fixtures sideload, would carry `sc_fixture_base=http://<LAN ip>` into a submitted package. | Refuse `-Fixtures` with `-PackageOnly`, or write `mysdatv-fixtures.zip`. Add "no `sc_fixture_base` in the manifest" to the release checklist. |
+| S2 | LOW | source/ScData.brs:533 | **`ScHlsOk` accepts `..` segments** (`https://mysda.itulix.com/vod/../anything`) ([[url-encoding-does-not-block-dot-segment-path-traversal]]). The host cannot change and episode and FREE-film playback sends no credentials, so there is no exfiltration today. A later change that adds a cookie or header to these requests would inherit the gap. | Also refuse `..`, `?` and `#` in the path, or match the whole value against `^https://mysda[.]itulix[.]com/vod/[A-Za-z0-9-]+/[A-Za-z0-9._-]+[.]m3u8$`. |
+
+Checklist walked (Roku: the Android-specific items are N/A):
+- **Hardcoded secrets:** none added. I grepped the diff and the new files for key, token, secret, password and Bearer. The only hits are T16's stored-session Bearer, which goes only to `ScMysdaBase()`.
+- **Transport:** every production URL is https. Plain http is possible only to the fixture base, which needs both the manifest key and `IsDev()`. `ScCatalogBase()` serves only films, series, seriesDetail and episodes, all with an `Accept` header only. `/play` and every Bearer call stay on `ScMysdaBase()`, so no credential can reach the fixture server.
+- **Fixture mode in a store build:** it cannot switch on. `IsDev()` is false for a store or beta install, the key is not in the repo manifest (manifest not in `git status`), and launch parameters cannot set it (Decision 12). It does not widen what a production build fetches: with the base `""`, `ScMediaOk` accepts only `https://mysda.itulix.com` with a host cut that refuses `@` and `:`, and `ScHlsOk` accepts only the `https://mysda.itulix.com/vod/` prefix.
+- **URLs from API data:**
+  - Posters: `ScMediaOk`, line breaks refused.
+  - `hls_url`: `ScHlsOk` (S2).
+  - `qr_png_url`: whole-value regex on `/api/public/account-qrs/<id>/qr.png?v=`, and `link` is never fetched.
+  - Church `page_url`: whole-value `^https://mysda[.]itulix[.]com/churches/<slug>$`, 160 characters at most, checked in the task AND the panel. `youtube_url` and `embed_url` are not read anywhere (grep).
+  - Slugs going into paths: `slugOk`. The season is an integer.
+- **WebView, manifest components, permissions:** N/A (Roku, no WebView).
+- **Storage:** new registry keys are resume positions only (`ep-<slug>`). No credentials.
+- **Logging:** the logs contain slugs, status codes, counts and the public QR PNG address on failure. No tokens, PII or playlist URLs.
+- **Dependencies:** none added. The fixture server uses only Node built-ins.
+- **Platform claims:** T26 made no `Platform-Ready` trailer and no `platforms.yaml` bump. The file still says roku `verified` 2026-11-23 for T16.
+
+## Plan coverage
+1. **Catch-up holds Movies and Series: MET (code).**
+   - The Movies and Series rows come first and are left out when empty (ScCatchup.brs:87-101).
+   - Home's Films row is gone (grep: only a comment is left in ScHome.brs:171).
+   - OK on a FREE film with a `/vod/` hls plays it directly (ScScene `onOpenFilm`).
+   - Both lists are paged by `paging.pages`, at most 10 pages.
+2. **Series, then seasons, then episodes, then play: MET (code).**
+   - The overlay page has the poster, meta, counts and description, and one pill per season from `/series/{slug}`.
+   - Episodes are fetched with `?season=N&per_page=50`, with the lookahead 8 from the end, the last-page stop first and a re-check on landing.
+   - Generation counters drop stale answers for another season or series.
+   - OK plays. The next loaded episode follows at the end, and the end is detected by position ([[hls-vod-never-reports-finished]], already in ScPlayer).
+   - Back closes onto Catch-up.
+   - Many seasons: C1.
+3. **Empty and failure states: MET in code, NOT YET TESTED.** The four texts are present (ScSeries.brs:99, 124, 134, 151), and the 400/404/network cases are separated for a season. "Each tested" waits on the device pass.
+4. **Churches QR = `page_url`: MET**, except the hint wording (C8). The fixed host and path are checked in full. A church without a valid link stays in the list and shows "No link for this church".
+5. **Account QR cards from the API: MET.** I checked the live API: 2 items, and the PNG at `&size=198` answers 200 image/png, 198x198. The cards are in API order, label above title above description, picture left and text right, side by side, on Account and Log in. There is no hard-coded fallback (grep: `ScQrCardsFill`, `ScQrCardsArm` and `/public/donate` calls are gone). No items or API down means no cards. Cap and label case: C6.
+6. **Fixtures: MET.** `deploy.ps1 -Fixtures` writes the key into the packaged manifest only (the input is validated by regex), and `ScFixtureBase` honours it only under `IsDev()`. The fixture server covers the 2-season, 62-episode, 404, empty and 500 cases. Packaging hardening: S1.
+7. **Device proof: PENDING.** Device verification was scheduled after this review. This approval covers the code only; T26 is not done until the device evidence listed in AC7 (and the "each tested" part of AC3) is in the report.
+
+## Notes
+- **Pin:** `docs/team/tasks/2026-11-25-mysda-api-1-5/fixture-server-log.txt` changed after dispatch. It grew to 19 lines (last request 22:27:49, season 2 page 1), and its sha256 is now 4737eff2... instead of e7e9e0e4.... It is an evidence log, not source. It suggests the fixture server was already being called (from the device or curl) during the review. The review covers the pinned source, which did not change.
+- **Static checks:** `node tools/check-scope.js` gives "scope check: clean". I re-ran it because it is read-only. I did not re-run bsc, because its harness builds a copy (a mutating step for this role). The report's 0 errors plus 2 of 2 plants caught is taken as stated.
+- **BrightScript traps checked, none found:**
+  - Every field the new code compares exists on every path: `res.status`, `res.page`, `res.total` and `res.season` in both branches of `listEpisodes`, `q.status` in `accountQrs`, and `m.isFilm` set in `onItem`. Uninitialised `m.qrsRetry` is only compared with `invalid`, which is safe ([[missing-aa-key-compared-with-boolean-is-a-type-mismatch]]).
+  - Season numbers go through `Int()`/`skey()` ([[node-fields-read-back-as-double]]).
+  - `onKeyEvent` acts on press only, and the Catch-up OK key-up that opens the page is ignored ([[key-event-fires-on-both-down-and-up-edges]]).
+  - `series = invalid`, then `= s`, forces `onSeries` to fire again on a re-open ([[equal-value-field-writes-do-not-notify]]).
+  - Poster `loadStatus` is ignored while `uri` is empty ([[poster-recycled-item-loadstatus-traps]]).
+  - Cache entries are deleted after the `for each`, not during it.
+  - There is no focus trap: in every state, Left/Back/Up reach the capsule or close the page.
+- **Account QR trust:** the TV cannot check what a server-rendered QR encodes. It trusts mysda.itulix.com, the same origin as every other datum. The picture address is pinned to that origin's account-qrs path, which is the most the client can do.
+- **Branch:** the work is still uncommitted on `production-latest` on top of T16 (report: branch creation was refused). That is for the owner and is not a review finding.
+
+Knowledge applied: list-lookahead-recheck-on-page-land-and-last-page-stop, hls-vod-never-reports-finished, key-event-fires-on-both-down-and-up-edges, equal-value-field-writes-do-not-notify, urltransfer-follows-redirects-and-forwards-custom-headers, poster-recycled-item-loadstatus-traps, missing-aa-key-compared-with-boolean-is-a-type-mismatch, node-fields-read-back-as-double, url-encoding-does-not-block-dot-segment-path-traversal (summary), review-findings-name-instances-the-fix-must-cover-the-class (summary), rowlist-rowitemfocused-fires-on-content-set (summary), reserved-words-and-name-collisions (summary)
+Knowledge contradicted: none

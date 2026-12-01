@@ -1,0 +1,120 @@
+' T16 step 0 - TEMPORARY probe, never committed. Does mysda.itulix.com accept
+' the token the Roku already stores (from sda.wchupload.tulix.net/api/login)?
+' Logs status codes, messages and key NAMES only: never a token, never an email.
+sub init()
+    m.top.functionName = "work"
+end sub
+
+sub work()
+    auth = ScReadAuth()
+    if false and auth <> invalid
+        ' (c) Checkout: the Location's host and length only (it is a payment session).
+        hc = [["Accept", "application/json"], ["Authorization", "Bearer " + auth.accessToken]]
+        r = ScHttp("GET", "https://mysda.itulix.com/api/account/checkout?productId=15", "", hc, 20000)
+        loc = ScFirstLocation(r.headers)
+        q = Instr(1, loc, "#")
+        ? "[ScProbe] checkout -> HTTP "; r.code; " hops="; r.headers.count(); " host="; ScHttpsHost(loc); " length="; Len(loc); " fragmentAt="; q; " pathStart="; Left(loc, 40)
+        ' Every Location in the chain: host + path, query parameter NAMES and
+        ' value lengths only (a payment link can carry a session secret).
+        n = 0
+        for each blk in r.headers
+            if type(blk) = "roAssociativeArray"
+                for each k in blk
+                    if LCase(k) = "location"
+                        n = n + 1
+                        ? "[ScProbe]   hop "; n; ": "; shape(ScStr(blk[k]))
+                    end if
+                end for
+            end if
+        end for
+    end if
+    if auth = invalid
+        ? "[ScProbe] no stored session (registry AUTH/authData missing or expired) - sign in first"
+        m.top.done = true
+        return
+    end if
+    left = Int((auth.expiry - CreateObject("roDateTime").AsSeconds()) / 3600)
+    hasSession = (auth.sessionToken <> invalid and auth.sessionToken <> "")
+    ? "[ScProbe] stored session: issuer "; ScStr(auth.issuer); ", accessToken len "; Len(auth.accessToken); ", sessionToken present "; hasSession; ", hours left "; left
+    base = "https://mysda.itulix.com/api/account"
+    body = FormatJson({ productId: 15, collectionId: invalid })
+    tokens = [{ name: "accessToken", v: auth.accessToken }]
+    if hasSession then tokens.push({ name: "sessionToken", v: auth.sessionToken })
+    for each t in tokens
+        h = [["Accept", "application/json"], ["Authorization", "Bearer " + t.v]]
+        r = ScHttp("GET", base + "/me", "", h, 20000)
+        say("mysda GET /me", t.name, r)
+        jm = ParseJson(r.body)
+        if type(jm) = "roAssociativeArray" and type(jm.data) = "roAssociativeArray"
+            ' Account-state integers only (for the server-fault report).
+            ? "[ScProbe]   me.productId="; ScStr(jm.data.productId); " me.statusId="; ScStr(jm.data.statusId); " me.hasPaymentMethod="; ScStr(jm.data.hasPaymentMethod)
+        end if
+        h2 = [["Accept", "application/json"], ["Content-Type", "application/json"], ["Authorization", "Bearer " + t.v]]
+        r = ScHttp("POST", base + "/check-purchase", body, h2, 20000)
+        say("mysda POST /check-purchase", t.name, r)
+    end for
+    ' Control: the call the app makes today, on wchupload.
+    h3 = [["Content-Type", "application/json"], ["Accept", "application/json"], ["Authorization", "Bearer " + auth.accessToken]]
+    if hasSession then h3.push(["X-Session-Token", auth.sessionToken])
+    h3.push(["X-Session-Token", auth.accessToken])
+    r = ScHttp("POST", ScApiBase() + "/payments/customer/check-purchase", body, h3, 20000)
+    say("wchupload POST check-purchase (control)", "accessToken", r)
+    ? "[ScProbe] end"
+    m.top.done = true
+end sub
+
+function shape(u as string) as string
+    frag = ""
+    h = Instr(1, u, "#")
+    if h > 0
+        frag = " #fragment(" + Len(Mid(u, h + 1)).toStr() + ")"
+        u = Left(u, h - 1)
+    end if
+    qa = Instr(1, u, "?")
+    p = u
+    if qa > 0 then p = Left(u, qa - 1)
+    segs = []
+    for each sg in p.Split("/")
+        if Len(sg) > 24 then segs.push("<" + Len(sg).toStr() + " chars>") else segs.push(sg)
+    end for
+    p = segs.Join("/")
+    if qa = 0 then return p + frag
+    out = p + " ?"
+    for each pair in Mid(u, qa + 1).Split("&")
+        eq = Instr(1, pair, "=")
+        if eq > 0
+            out = out + " " + Left(pair, eq - 1) + "(" + Len(Mid(pair, eq + 1)).toStr() + ")"
+        else
+            out = out + " " + pair
+        end if
+    end for
+    return out + frag
+end function
+
+sub say(what as string, tok as string, r as object)
+    line = "[ScProbe] " + what + " with " + tok + " -> HTTP " + r.code.toStr()
+    j = ParseJson(r.body)
+    if type(j) = "roAssociativeArray"
+        keys = []
+        for each k in j
+            keys.push(k)
+        end for
+        line = line + " keys=" + FormatJson(keys)
+        msg = ScStr(j.message)
+        if msg <> "" then line = line + " message=" + FormatJson(Left(msg, 120))
+        if j.statusCode <> invalid then line = line + " statusCode=" + FormatJson(j.statusCode)
+        if j.data <> invalid then line = line + " data:" + type(j.data)
+        if type(j.data) = "roAssociativeArray"
+            dk = []
+            for each k in j.data
+                dk.push(k)
+            end for
+            line = line + FormatJson(dk)
+        else if type(j.data) = "roBoolean"
+            line = line + "=" + FormatJson(j.data)
+        end if
+    else
+        line = line + " body bytes " + Len(r.body).toStr()
+    end if
+    ? line
+end sub

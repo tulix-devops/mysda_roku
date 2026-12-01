@@ -1,0 +1,9 @@
+listening on 8771 (redirector) and 8772 (landing)
+[A:8771] GET /start auth=Bearer T16-SENTINEL-NOT-A-TOKEN cookie=t16c=sentinel
+[B:8772] GET /landed host=192.168.0.109.nip.io:8772 auth=- cookie=- x-t16=custom
+[A:8771] GET /start auth=Bearer T16-SENTINEL-NOT-A-TOKEN cookie=t16c=sentinel
+[B:8772] GET /landed host=192.168.0.109.nip.io:8772 auth=- cookie=- x-t16=custom
+[A:8771] GET /start auth=Bearer T16-SENTINEL-NOT-A-TOKEN cookie=t16c=sentinel
+[B:8772] GET /landed host=192.168.0.109.nip.io:8772 auth=- cookie=- x-t16=custom
+[A:8771] GET /start auth=Bearer T16-SENTINEL-NOT-A-TOKEN cookie=t16c=sentinel
+[B:8772] GET /landed host=192.168.0.109.nip.io:8772 auth=- cookie=- x-t16=custom

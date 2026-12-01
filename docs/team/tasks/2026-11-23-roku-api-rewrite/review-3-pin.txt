@@ -1,0 +1,22 @@
+ M components/sc/ScPlayer.brs
+ M components/sc/ScScene.brs
+ M components/sc/screens/ScAccount.brs
+ M components/sc/screens/ScHome.brs
+ M components/sc/screens/ScSignIn.brs
+ M components/sc/tasks/ScAuthTask.brs
+ M components/sc/tasks/ScAuthTask.xml
+ M components/sc/tasks/ScFeedTask.brs
+ M components/sc/tasks/ScFeedTask.xml
+ M source/ScData.brs
+ M source/ScGlobals.brs
+ M source/ScNet.brs
+ M source/ScUi.brs
+?? components/sc/tasks/ScFilmTask.brs
+?? components/sc/tasks/ScFilmTask.xml
+?? components/sc/tasks/ScSiteTask.brs
+?? components/sc/tasks/ScSiteTask.xml
+4761fd315adc0465111a42a3b7b2340e6088933dc6e90c970b2040b7dbb6d118 *components/sc/tasks/ScFilmTask.brs
+90fa9e991bca8c67a98b89dd107cc779947ded2a07096a97f7c17311e6885f88 *components/sc/tasks/ScFilmTask.xml
+4bb7dbe8da712d2a962a42ac82bfcc9f4372f3366727efee4901ff0478974c05 *components/sc/tasks/ScSiteTask.brs
+38191920f9327f209362f5da28e623442fcc96fea5d8a19dc617e09bd0c4593d *components/sc/tasks/ScSiteTask.xml
+cf710f006858e0479b7fda3c3052264f114a6a5f41f2ed03d3701d706547a8e9 *git-diff source+components

@@ -1,0 +1,7 @@
+﻿QR decode of device captures (jsQR from D:/Tulix/coacb_roku/node_modules, scripts in ../2026-11-18-churches-qr/tools), 2026-11-25:
+buy film   [02-popup-403-buy-and-pass.jpg] DECODED https://mysda.itulix.com/buy/films/fixture-paid
+pass       [02-popup-403-buy-and-pass.jpg] DECODED https://mysda.itulix.com/buy/pass
+NEGATIVE   [02, crop of card text]         NO CODE FOUND
+buy series [17-popup-paid-episode.jpg]     DECODED https://mysda.itulix.com/buy/series/fixture-chronicles
+buy ten    [12-popup-401-log-in.jpg]       DECODED https://mysda.itulix.com/buy/films/fixture-ten
+live pass  [21-live-test-movie-popup.jpg]  DECODED https://mysda.itulix.com/buy/pass

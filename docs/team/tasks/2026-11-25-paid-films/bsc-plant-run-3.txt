@@ -1,0 +1,23 @@
+[[90m11:05:08:369 PM[39m] Using config file: "bsconfig.json"
+[[90m11:05:08:370 PM[39m] Loading 0 plugins for cwd "C:\Users\njugh\AppData\Local\Temp\claude\418f07bd74d0183a\ec9c373c-2947-4cad-8511-4c8c6ef8c68a\scratchpad\bsc" []
+[[90m11:05:08:372 PM[39m] Parsing files
+[[90m11:05:08:472 PM[39m] Parsing files finished. ([34m100.589ms[39m)
+[[90m11:05:08:473 PM[39m] Validating project
+[[90m11:05:08:523 PM[39m] Validating project finished. ([34m50.616ms[39m)
+
+proj\source\ZzPlant.brs:2:9 - error BS1140: Cannot find function 'zzNoSuchFunction'
+
+ 2      x = zzNoSuchFunction(1)
+            ~~~~~~~~~~~~~~~~   
+
+     proj\source\ZzPlant.brs:2:9
+     Not defined in scope 'source'
+
+
+proj\source\ZzPlant.brs:3:5 - error BS1045: Cannot use reserved word 'run' as an identifier
+
+ 3      run = 2
+        ~~~    
+
+[[90m11:05:08:525 PM[39m] Found 2 errors
+files in copy: 60

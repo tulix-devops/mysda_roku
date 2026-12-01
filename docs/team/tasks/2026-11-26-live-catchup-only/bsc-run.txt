@@ -1,0 +1,11 @@
+[[90m09:37:48:246 PM[39m] Using config file: "bsconfig.json"
+[[90m09:37:48:247 PM[39m] Loading 0 plugins for cwd "C:\Users\njugh\AppData\Local\Temp\claude\418f07bd74d0183a\ec9c373c-2947-4cad-8511-4c8c6ef8c68a\scratchpad\bscw" []
+[[90m09:37:48:249 PM[39m] Parsing files
+[[90m09:37:48:350 PM[39m] Parsing files finished. ([34m101.58ms[39m)
+[[90m09:37:48:351 PM[39m] Validating project
+[[90m09:37:48:396 PM[39m] Validating project finished. ([34m45.91ms[39m)
+[[90m09:37:48:400 PM[39m] Copying to staging directory
+[[90m09:37:48:404 PM[39m] Copying to staging directory finished. ([34m3.799ms[39m)
+[[90m09:37:48:404 PM[39m] Transpiling
+[[90m09:37:48:459 PM[39m] Transpiling finished. ([34m55.65ms[39m)
+files in copy: 59

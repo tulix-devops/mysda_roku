@@ -1,0 +1,23 @@
+ M components/sc/ScPlayer.brs
+ M components/sc/ScScene.brs
+ M components/sc/screens/ScAccount.brs
+ M components/sc/screens/ScHome.brs
+ M components/sc/screens/ScSignIn.brs
+ M components/sc/tasks/ScAuthTask.brs
+ M components/sc/tasks/ScAuthTask.xml
+ M components/sc/tasks/ScFeedTask.brs
+ M source/ScData.brs
+ M source/ScGlobals.brs
+ M source/ScNet.brs
+ M source/ScUi.brs
+?? components/sc/tasks/ScFilmTask.brs
+?? components/sc/tasks/ScFilmTask.xml
+?? components/sc/tasks/ScSiteTask.brs
+?? components/sc/tasks/ScSiteTask.xml
+?? docs/team/tasks/2026-11-23-api-docs-check/
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/
+275f832349fa3933a337400bc78128a58b42d649563c4f3cbf1e72cc66ebf90a *components/sc/tasks/ScFilmTask.brs
+988673247c40bc8331898075d138191cf40afc922b62ca5aa2ed83b569e64518 *components/sc/tasks/ScFilmTask.xml
+622eeea7a76d303a3d8f8f37d74fd3af1129acf7e9b74404f368fc6d3fe142eb *components/sc/tasks/ScSiteTask.brs
+41d5cf88c8a70537ef69ad1ec827ab0a03fa38d7b5782196254f4dc1239d30ee *components/sc/tasks/ScSiteTask.xml
+63625926793b5cfa0558576d954a467eb2ba811fcd67e6deea650ed8b037d9dd *git-diff (tracked files)

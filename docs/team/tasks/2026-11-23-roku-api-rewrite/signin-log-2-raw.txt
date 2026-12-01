@@ -1,0 +1,12 @@
+﻿11-23 17:23:45.675 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(637 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels)
+[ScFeedTask] lang <-  206 ( 16 channels)
+[ScFeedTask] tv <-  206 ( 24 channels)
+11-23 17:23:51.263 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+[ScProbe] no stored session (registry AUTH/authData missing or expired) - sign in first
+11-23 17:23:51.349 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(5955 ms : 5718 ms)
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 38 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8

@@ -1,0 +1,62 @@
+11-23 18:26:43.248 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(676 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+11-23 18:26:45.019 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-23 18:26:45.356 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2425 ms : 2163 ms)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFeedTask] order television cached ( 24)
+[ScFilmTask] list <-  200 ( 0 films)
+[ScSiteTask] donate <-  200 page_url kept: true
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+[ScAuthTask] me <-  200
+[ScAuthTask] checkAccess <-  500 message=Unknown
+[ScScene] catch-up access: error ( 500)
+[ScScheduleTask] 3abn2_live ok=true today= 38 series= 8
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+11-23 18:26:55.765 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 6047
+11-23 18:26:55.767 app  [beacon.signal] |AppExitComplete -----------> Duration(93 ms)
+11-23 18:26:55.767 app  [beacon.header] __________________________________________
+11-23 18:26:55.767 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-23 18:26:55.767 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-23 18:26:55.767 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(17 ms)
+11-23 18:26:55.767 app  [beacon.report] |AppSplashComplete ---------> Duration(72 ms)
+11-23 18:26:55.767 app  [beacon.report] |AppCompileInitiate --------> TimeBase(0 ms)
+11-23 18:26:55.767 app  [beacon.report] |AppCompileComplete --------> Duration(261 ms)
+11-23 18:26:55.767 app  [beacon.report] |AppExitInitiate -----------> TimeBase(13366 ms)
+11-23 18:26:55.767 app  [beacon.report] |AppExitComplete -----------> Duration(93 ms)
+11-23 18:26:55.767 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-23 18:26:55.767 app  [beacon.report] |AppLaunchChainComplete ----> Duration(938 ms)
+11-23 18:26:55.767 app  [beacon.footer] __________________________________________
+11-23 18:26:58.743 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-23 18:26:58.748 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-23 18:26:58.758 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 6047
+11-23 18:26:58.762 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(19 ms)
+11-23 18:26:58.780 app  [beacon.signal] |AppSplashComplete ---------> Duration(18 ms)
+11-23 18:26:59.333 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-23 18:26:59.354 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-23 18:26:59.386 sdkl [beacon.signal] |AppCompileComplete --------> Duration(52 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-23 18:26:59.525 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(628 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+11-23 18:27:01.481 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-23 18:27:01.576 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2243 ms : 2094 ms)
+[ScFilmTask] list <-  200 ( 0 films)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScSiteTask] donate <-  200 page_url kept: true
+[ScAuthTask] me <-  200
+[ScAuthTask] checkAccess <-  500 message=Unknown
+[ScFeedTask] order television cached ( 24)
+[ScScene] catch-up access: error ( 500)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+[ScScheduleTask] 3abn2_live ok=true today= 38 series= 8
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8

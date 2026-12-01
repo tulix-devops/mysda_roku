@@ -1,0 +1,181 @@
+11-26 19:57:44.005 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(661 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+11-26 19:57:45.929 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-26 19:57:46.084 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2252 ms : 2115 ms)
+[ScFilmTask] films <-  200 ( 2)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFilmTask] series <-  200 ( 0)
+[ScScene] movies & series: ok ( 2)
+[ScFeedTask] order television cached ( 24)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+[ScScheduleTask] 3abn2_pro_live ok=true today= 32 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 43 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 46 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8
+11-26 20:04:49.334 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 9585
+11-26 20:04:49.335 app  [beacon.signal] |AppExitComplete -----------> Duration(91 ms)
+11-26 20:04:49.335 app  [beacon.header] __________________________________________
+11-26 20:04:49.335 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-26 20:04:49.335 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-26 20:04:49.335 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(12 ms)
+11-26 20:04:49.335 app  [beacon.report] |AppSplashComplete ---------> Duration(40 ms)
+11-26 20:04:49.335 app  [beacon.report] |AppCompileInitiate --------> TimeBase(0 ms)
+11-26 20:04:49.335 app  [beacon.report] |AppCompileComplete --------> Duration(62 ms)
+11-26 20:04:49.335 app  [beacon.report] |AppExitInitiate -----------> TimeBase(426037 ms)
+11-26 20:04:49.335 app  [beacon.report] |AppExitComplete -----------> Duration(91 ms)
+11-26 20:04:49.335 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-26 20:04:49.335 app  [beacon.report] |AppLaunchChainComplete ----> Duration(798 ms)
+11-26 20:04:49.335 app  [beacon.footer] __________________________________________
+11-26 20:04:52.306 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-26 20:04:52.311 app  [beacon.signal] |AppCompileInitiate --------> TimeBase(4 ms)
+11-26 20:04:52.312 app  [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-26 20:04:52.321 app  [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-26 20:04:52.325 app  [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-26 20:04:52.349 app  [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 27 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+11-26 20:04:52.351 app  [scrpt.ctx.app.skip] 'dev' v3.5.10: UI entry point found in source/main.brs - compiling nothing else for 'mySDAtv'
+11-26 20:04:52.351 app  [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 1 ms (BCVer:0), thrd 2315
+11-26 20:04:52.351 app  [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-26 20:04:52.414 app  [beacon.signal] |AppCompileComplete --------> Duration(103 ms)
+11-26 20:04:52.459 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-26 20:04:52.459 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-26 20:04:52.473 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(14 ms)
+11-26 20:04:52.480 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 11555
+11-26 20:04:52.527 app  [beacon.signal] |AppSplashComplete ---------> Duration(54 ms)
+11-26 20:04:53.095 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-26 20:04:53.119 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-26 20:04:53.131 sdkl [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-26 20:04:53.137 sdkl [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-26 20:04:53.168 sdkl [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 37 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+BRIGHTSCRIPT: WARNING: unused variable 'd' in function 'scqrremainder' in pkg:/source/ScQr.brs(240)
+Displayed 1 of 1 warnings
+11-26 20:04:53.380 sdkl [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 211 ms (BCVer:0), thrd 11634
+11-26 20:04:53.382 sdkl [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-26 20:04:53.383 sdkl [beacon.signal] |AppCompileComplete --------> Duration(287 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-26 20:04:53.439 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(693 ms)
+[ScScene] init
+[T26-DEBUG] ParseJson false type=Boolean ScStr=false
+[T26-DEBUG] probe 200 {'data':false} mysda=true -> no want no true
+[T26-DEBUG] probe 200 {'data':true} mysda=true -> yes want yes true
+[T26-DEBUG] probe 200 {} mysda=true -> yes want yes true
+BRIGHTSCRIPT: ERROR: ParseJSON: Data is empty: pkg:/components/sc/tasks/ScAuthTask.brs(151)
+[T26-DEBUG] probe 200  mysda=true -> yes want yes true
+BRIGHTSCRIPT: ERROR: ParseJSON: Data is empty: pkg:/components/sc/tasks/ScAuthTask.brs(151)
+[T26-DEBUG] probe 204  mysda=true -> yes want yes true
+[T26-DEBUG] probe 200 {'statusCode':200,'data':false} mysda=true -> no want no true
+[T26-DEBUG] probe 200 {'data':'false'} mysda=true -> no want no true
+[T26-DEBUG] probe 200 {'data':{'hasAccess':false}} mysda=true -> yes want yes true
+[T26-DEBUG] probe 200 {'statusCode':200,'data':false} mysda=false -> no want no true
+[T26-DEBUG] probe 200 {'statusCode':200,'data':true} mysda=false -> yes want yes true
+[T26-DEBUG] probe 200 {'statusCode':200} mysda=false -> yes want yes true
+[T26-DEBUG] probe 200 {'data':false} mysda=false -> no want no true
+[T26-DEBUG] probe 200 {'data':true} mysda=false -> yes want yes true
+[T26-DEBUG] probe 200 {'statusCode':400} mysda=false -> no want no true
+BRIGHTSCRIPT: ERROR: ParseJSON: Unknown identifier 'not json': pkg:/components/sc/tasks/ScAuthTask.brs(151)
+[T26-DEBUG] probe 200 not json mysda=false -> error want error true
+[T26-DEBUG] probe 401 {'message':'No access'} mysda=true -> no want no true
+[T26-DEBUG] probe 401 {'message':'Unauthenticated.'} mysda=true -> no want no true
+[T26-DEBUG] probe 403 {'message':'Sign in first'} mysda=false -> no want no true
+BRIGHTSCRIPT: ERROR: ParseJSON: Data is empty: pkg:/components/sc/tasks/ScAuthTask.brs(151)
+[T26-DEBUG] probe 404  mysda=true -> no want no true
+BRIGHTSCRIPT: ERROR: ParseJSON: Data is empty: pkg:/components/sc/tasks/ScAuthTask.brs(151)
+[T26-DEBUG] probe 500  mysda=true -> error want error true
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+11-26 20:04:55.621 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-26 20:04:55.711 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2615 ms : 2328 ms)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFilmTask] films <-  200 ( 2)
+[ScFilmTask] series <-  200 ( 0)
+[ScScene] movies & series: ok ( 2)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order television cached ( 24)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+11-26 20:04:59.451 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 11555
+11-26 20:04:59.452 app  [beacon.signal] |AppExitComplete -----------> Duration(114 ms)
+11-26 20:04:59.452 app  [beacon.header] __________________________________________
+11-26 20:04:59.452 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-26 20:04:59.452 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-26 20:04:59.452 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(14 ms)
+11-26 20:04:59.452 app  [beacon.report] |AppSplashComplete ---------> Duration(54 ms)
+11-26 20:04:59.452 app  [beacon.report] |AppCompileInitiate --------> TimeBase(0 ms)
+11-26 20:04:59.452 app  [beacon.report] |AppCompileComplete --------> Duration(287 ms)
+11-26 20:04:59.452 app  [beacon.report] |AppExitInitiate -----------> TimeBase(6879 ms)
+11-26 20:04:59.453 app  [beacon.report] |AppExitComplete -----------> Duration(114 ms)
+11-26 20:04:59.453 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-26 20:04:59.453 app  [beacon.report] |AppLaunchChainComplete ----> Duration(980 ms)
+11-26 20:04:59.453 app  [beacon.footer] __________________________________________
+11-26 20:05:01.556 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-26 20:05:01.556 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-26 20:05:01.565 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(9 ms)
+11-26 20:05:01.565 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 11555
+11-26 20:05:01.572 app  [beacon.signal] |AppSplashComplete ---------> Duration(7 ms)
+11-26 20:05:02.206 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-26 20:05:02.225 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-26 20:05:02.257 sdkl [beacon.signal] |AppCompileComplete --------> Duration(50 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-26 20:05:02.366 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(692 ms)
+[ScScene] init
+[T26-DEBUG] ParseJson false type=Boolean ScStr=false
+[T26-DEBUG] probe 200 {'data':false} mysda=true -> no want no true
+[T26-DEBUG] probe 200 {'data':true} mysda=true -> yes want yes true
+[T26-DEBUG] probe 200 {} mysda=true -> yes want yes true
+BRIGHTSCRIPT: ERROR: ParseJSON: Data is empty: pkg:/components/sc/tasks/ScAuthTask.brs(151)
+[T26-DEBUG] probe 200  mysda=true -> yes want yes true
+BRIGHTSCRIPT: ERROR: ParseJSON: Data is empty: pkg:/components/sc/tasks/ScAuthTask.brs(151)
+[T26-DEBUG] probe 204  mysda=true -> yes want yes true
+[T26-DEBUG] probe 200 {'statusCode':200,'data':false} mysda=true -> no want no true
+[T26-DEBUG] probe 200 {'data':'false'} mysda=true -> no want no true
+[T26-DEBUG] probe 200 {'data':{'hasAccess':false}} mysda=true -> yes want yes true
+[T26-DEBUG] probe 200 {'statusCode':200,'data':false} mysda=false -> no want no true
+[T26-DEBUG] probe 200 {'statusCode':200,'data':true} mysda=false -> yes want yes true
+[T26-DEBUG] probe 200 {'statusCode':200} mysda=false -> yes want yes true
+[T26-DEBUG] probe 200 {'data':false} mysda=false -> no want no true
+[T26-DEBUG] probe 200 {'data':true} mysda=false -> yes want yes true
+[T26-DEBUG] probe 200 {'statusCode':400} mysda=false -> no want no true
+BRIGHTSCRIPT: ERROR: ParseJSON: Unknown identifier 'not json': pkg:/components/sc/tasks/ScAuthTask.brs(151)
+[T26-DEBUG] probe 200 not json mysda=false -> error want error true
+[T26-DEBUG] probe 401 {'message':'No access'} mysda=true -> no want no true
+[T26-DEBUG] probe 401 {'message':'Unauthenticated.'} mysda=true -> no want no true
+[T26-DEBUG] probe 403 {'message':'Sign in first'} mysda=false -> no want no true
+BRIGHTSCRIPT: ERROR: ParseJSON: Data is empty: pkg:/components/sc/tasks/ScAuthTask.brs(151)
+[T26-DEBUG] probe 404  mysda=true -> no want no true
+BRIGHTSCRIPT: ERROR: ParseJSON: Data is empty: pkg:/components/sc/tasks/ScAuthTask.brs(151)
+[T26-DEBUG] probe 500  mysda=true -> error want error true
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+11-26 20:05:04.362 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-26 20:05:04.524 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2317 ms : 2199 ms)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFilmTask] films <-  200 ( 2)
+[ScFeedTask] order television cached ( 24)
+[ScFilmTask] series <-  200 ( 0)
+[ScScene] movies & series: ok ( 2)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+[ScScheduleTask] 3abn2_pro_live ok=true today= 14 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 13 series= 8
+[T26-DEBUG] fake 1: access no, status 401, refused true
+[ScScene] catch-up access: no ( 401)
+[T26-DEBUG] startMe called
+[T26-DEBUG] fake 1 done; catchupAccess=no
+[T26-DEBUG] fake 2: access unauthorized, status 0, refused false
+[ScScene] catch-up access: unauthorized ( 0)
+[T26-DEBUG] fake 2 done; catchupAccess=
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 22 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 19 series= 8

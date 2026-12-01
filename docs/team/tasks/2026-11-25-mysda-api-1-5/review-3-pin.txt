@@ -1,0 +1,63 @@
+ M components/sc/ScPlayer.brs
+ M components/sc/ScScene.brs
+ M components/sc/ScScene.xml
+ M components/sc/screens/ScAccount.brs
+ M components/sc/screens/ScAccount.xml
+ M components/sc/screens/ScCatchup.brs
+ M components/sc/screens/ScCatchup.xml
+ M components/sc/screens/ScChurches.brs
+ M components/sc/screens/ScChurches.xml
+ M components/sc/screens/ScHome.brs
+ M components/sc/screens/ScSignIn.brs
+ M components/sc/screens/ScSignIn.xml
+ M components/sc/tasks/ScAuthTask.brs
+ M components/sc/tasks/ScAuthTask.xml
+ M components/sc/tasks/ScChurchTask.brs
+ M components/sc/tasks/ScChurchTask.xml
+ M components/sc/tasks/ScFeedTask.brs
+ M components/sc/tasks/ScFeedTask.xml
+ M components/sc/widgets/ScNav.brs
+ M components/sc/widgets/ScNav.xml
+ M components/sc/widgets/ScQrCard.brs
+ M components/sc/widgets/ScQrCard.xml
+ M docs/team/knowledge/mysdatv-live-recordings-and-qr-contract.md
+ M docs/team/knowledge/mysdatv-public-api-churches-contract.md
+ M source/ScData.brs
+ M source/ScGlobals.brs
+ M source/ScLinks.brs
+ M source/ScNet.brs
+ M source/ScUi.brs
+ M tools/build-sc-assets.ps1
+ M tools/deploy.ps1
+?? components/sc/screens/ScMovies.brs
+?? components/sc/screens/ScMovies.xml
+?? components/sc/screens/ScSeries.brs
+?? components/sc/screens/ScSeries.xml
+?? components/sc/tasks/ScFilmTask.brs
+?? components/sc/tasks/ScFilmTask.xml
+?? components/sc/tasks/ScSiteTask.brs
+?? components/sc/tasks/ScSiteTask.xml
+?? docs/team/knowledge/mysdatv-api-1-5-contract.md
+?? docs/team/tasks/2026-11-23-api-docs-check/
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/
+?? images/png/sc/nav_movies.png
+?? platforms.yaml
+
+dd004083a80b6322b91e875290e5dab30f54b42724c01a8d02e9f50198421b1e *components/sc/screens/ScMovies.brs
+877f5cb65fb5cebef8a8a760d91a0072904d9d27be8c8c0ad8a0908f3557ca9d *components/sc/screens/ScMovies.xml
+29975cb01e97eb8b37f8912cba40b49b460f3806a83e387566598fc1d951e57c *images/png/sc/nav_movies.png
+f688b0b19b31db21a372ad1e4563b8b9ed88552050d40d44b90081ded668dd31 *components/sc/ScScene.brs
+63d217b1dd3a18c9915c9f1c868431667b9dc7ceed19c7d9fb8b661e885861a8 *components/sc/ScScene.xml
+60b1da054cf124f1f9cf44c33056bded8a2ee6f33d935e5d58909f991130a5ab *components/sc/widgets/ScNav.brs
+2d70f9faf2d67bd545c84cbdee8158f7138d0a652ba407af820e3309724951c3 *components/sc/widgets/ScNav.xml
+e296f832c8530abd361f4667a40a131db5e7de2eb6a878656d07e8e2d5f0a0ac *components/sc/screens/ScCatchup.brs
+98c9fcf4b697fba84b0b336bdabf9fab3206fc1f5cd94e6d6ba6b4b68f5ae9f8 *components/sc/screens/ScCatchup.xml
+49ecd84f99acb728c35fcf01901486b96580634cd23d75ab35d976be2bf36072 *components/sc/tasks/ScFilmTask.brs
+69c337fc96a5caede6063595ba6aac5f9e514a432b8e964425243562e8da74ce *components/sc/tasks/ScFilmTask.xml
+5826daefb6556a2b51c3ca9490aee3e45c64422d1001ef8170c9a168694e549d *source/ScGlobals.brs
+f1669bd1b4e435b59acc8fc648ba85e83fd4e484f84071d0675f10dfc9712c5f *source/ScData.brs
+b5e5da8343420f09037932b69b49932bad4fa1ca33b08f4f41722c71d3dc8641 *source/ScUi.brs
+a7f50fbd0dc1e15966374ee4040a0f1b4a690848d102c260720bbad8a767a328 *components/sc/screens/ScHome.brs
+719e2a02bfe88b850a2b02e2a8523466b90c354466c493dcaf1ceb060bae1082 *components/sc/screens/ScSeries.xml
+39cd0b2ce14ce83d0f30ec05fbb05be2606b11d9e18d3439deed1c568a752aa0 *tools/build-sc-assets.ps1

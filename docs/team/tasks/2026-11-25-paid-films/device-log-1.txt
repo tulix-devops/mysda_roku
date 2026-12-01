@@ -1,0 +1,563 @@
+11-25 14:30:23.974 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(719 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+11-25 14:30:25.745 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-25 14:30:26.011 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2228 ms : 2076 ms)
+[ScSiteTask] settings <-  200 kept  4 values
+[ScFeedTask] order television cached ( 24)
+[ScFilmTask] series <-  200 ( 0)
+[ScFilmTask] films <-  200 ( 0)
+[ScScene] movies & series: empty ( 0)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 45 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8
+[ScScheduleTask] 3abn2_int_live ok=true today= 40 series= 8
+[ScScheduleTask] 3abn2_kids_live ok=true today= 70 series= 8
+11-25 16:40:24.548 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_IDLE_AUTO_EXIT, thrd 18588
+11-25 16:40:24.549 app  [beacon.signal] |AppExitComplete -----------> Duration(89 ms)
+11-25 16:40:24.549 app  [beacon.header] __________________________________________
+11-25 16:40:24.549 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-25 16:40:24.549 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-25 16:40:24.549 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(8 ms)
+11-25 16:40:24.549 app  [beacon.report] |AppSplashComplete ---------> Duration(42 ms)
+11-25 16:40:24.549 app  [beacon.report] |AppExitInitiate -----------> TimeBase(7801358 ms)
+11-25 16:40:24.549 app  [beacon.report] |AppExitComplete -----------> Duration(89 ms)
+11-25 16:40:24.549 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 16:40:24.549 app  [beacon.footer] __________________________________________
+11-25 18:32:55.602 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:32:55.606 app  [beacon.signal] |AppCompileInitiate --------> TimeBase(4 ms)
+11-25 18:32:55.607 app  [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:32:55.616 app  [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-25 18:32:55.619 app  [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-25 18:32:55.639 app  [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 23 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+11-25 18:32:55.641 app  [scrpt.ctx.app.skip] 'dev' v3.5.10: UI entry point found in source/main.brs - compiling nothing else for 'mySDAtv'
+11-25 18:32:55.641 app  [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 1 ms (BCVer:0), thrd 2315
+11-25 18:32:55.642 app  [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-25 18:32:55.697 app  [beacon.signal] |AppCompileComplete --------> Duration(91 ms)
+11-25 18:32:55.751 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:32:55.751 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:32:55.759 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(9 ms)
+11-25 18:32:55.766 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 722
+11-25 18:32:55.823 app  [beacon.signal] |AppSplashComplete ---------> Duration(63 ms)
+11-25 18:32:56.354 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:32:56.375 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:32:56.387 sdkl [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-25 18:32:56.391 sdkl [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-25 18:32:56.424 sdkl [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 36 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+BRIGHTSCRIPT: WARNING: unused variable 'd' in function 'scqrremainder' in pkg:/source/ScQr.brs(240)
+Displayed 1 of 1 warnings
+11-25 18:32:56.638 sdkl [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 213 ms (BCVer:0), thrd 803
+11-25 18:32:56.640 sdkl [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-25 18:32:56.641 sdkl [beacon.signal] |AppCompileComplete --------> Duration(286 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-25 18:32:56.687 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(649 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+11-25 18:32:58.643 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-25 18:32:58.737 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2383 ms : 2096 ms)
+[ScFilmTask] series <-  200 ( 5)
+[ScFilmTask] films <-  200 ( 6)
+[ScScene] movies & series: ok ( 11)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFeedTask] order television cached ( 24)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 45 series= 8
+11-25 18:33:08.275 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 722
+11-25 18:33:08.276 app  [beacon.signal] |AppExitComplete -----------> Duration(82 ms)
+11-25 18:33:08.276 app  [beacon.header] __________________________________________
+11-25 18:33:08.276 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-25 18:33:08.276 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-25 18:33:08.276 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(9 ms)
+11-25 18:33:08.276 app  [beacon.report] |AppSplashComplete ---------> Duration(63 ms)
+11-25 18:33:08.276 app  [beacon.report] |AppCompileInitiate --------> TimeBase(1 ms)
+11-25 18:33:08.276 app  [beacon.report] |AppCompileComplete --------> Duration(286 ms)
+11-25 18:33:08.276 app  [beacon.report] |AppExitInitiate -----------> TimeBase(12443 ms)
+11-25 18:33:08.276 app  [beacon.report] |AppExitComplete -----------> Duration(82 ms)
+11-25 18:33:08.276 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:33:08.276 app  [beacon.report] |AppLaunchChainComplete ----> Duration(936 ms)
+11-25 18:33:08.276 app  [beacon.footer] __________________________________________
+11-25 18:33:10.288 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:33:10.288 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:33:10.297 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(9 ms)
+11-25 18:33:10.317 app  [beacon.signal] |AppSplashComplete ---------> Duration(20 ms)
+11-25 18:33:10.318 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 722
+11-25 18:33:10.955 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:33:10.975 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:33:11.008 sdkl [beacon.signal] |AppCompileComplete --------> Duration(53 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-25 18:33:11.149 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(711 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+11-25 18:33:13.115 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-25 18:33:13.211 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2256 ms : 2106 ms)
+[ScFilmTask] series <-  200 ( 5)
+[ScFilmTask] films <-  200 ( 6)
+[ScScene] movies & series: ok ( 11)
+[ScFeedTask] order television cached ( 24)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFeedTask] order languages cached ( 16)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order radio cached ( 10)
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 45 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8
+[ScFilmTask] play fixture-paid <-  403
+[ScFilmTask] play fixture-paid <-  403
+[ScFilmTask] play fixture-paid <-  200
+11-25 18:34:11.756 sdkl [beacon.signal] |VODStartInitiate ----------> TimeBase(59249 ms)
+11-25 18:34:11.756 sdkl [beacon.signal] |VODStartComplete ----------> Duration(1398 ms)
+[ScFilmTask] play fixture-pass-only <-  403
+[ScFilmTask] play fixture-pass-only <-  403
+11-25 18:35:24.159 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 722
+11-25 18:35:24.161 app  [beacon.signal] |AppExitComplete -----------> Duration(117 ms)
+11-25 18:35:24.161 app  [beacon.header] __________________________________________
+11-25 18:35:24.161 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-25 18:35:24.161 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-25 18:35:24.161 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(9 ms)
+11-25 18:35:24.161 app  [beacon.report] |AppSplashComplete ---------> Duration(20 ms)
+11-25 18:35:24.161 app  [beacon.report] |AppCompileInitiate --------> TimeBase(0 ms)
+11-25 18:35:24.162 app  [beacon.report] |AppCompileComplete --------> Duration(53 ms)
+11-25 18:35:24.162 app  [beacon.report] |AppExitInitiate -----------> TimeBase(133756 ms)
+11-25 18:35:24.162 app  [beacon.report] |AppExitComplete -----------> Duration(117 ms)
+11-25 18:35:24.162 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:35:24.162 app  [beacon.report] |AppLaunchChainComplete ----> Duration(861 ms)
+11-25 18:35:24.162 app  [beacon.footer] __________________________________________
+11-25 18:35:27.112 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:35:27.119 app  [beacon.signal] |AppCompileInitiate --------> TimeBase(7 ms)
+11-25 18:35:27.123 app  [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:35:27.140 app  [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-25 18:35:27.144 app  [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-25 18:35:27.168 app  [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 27 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+11-25 18:35:27.170 app  [scrpt.ctx.app.skip] 'dev' v3.5.10: UI entry point found in source/main.brs - compiling nothing else for 'mySDAtv'
+11-25 18:35:27.170 app  [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 1 ms (BCVer:0), thrd 2315
+11-25 18:35:27.170 app  [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-25 18:35:27.232 app  [beacon.signal] |AppCompileComplete --------> Duration(113 ms)
+11-25 18:35:27.266 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:35:27.267 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:35:27.275 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(10 ms)
+11-25 18:35:27.287 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 2193
+11-25 18:35:27.327 app  [beacon.signal] |AppSplashComplete ---------> Duration(51 ms)
+11-25 18:35:28.112 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:35:28.132 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:35:28.146 sdkl [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-25 18:35:28.149 sdkl [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-25 18:35:28.177 sdkl [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 31 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+BRIGHTSCRIPT: WARNING: unused variable 'd' in function 'scqrremainder' in pkg:/source/ScQr.brs(240)
+Displayed 1 of 1 warnings
+11-25 18:35:28.383 sdkl [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 205 ms (BCVer:0), thrd 2327
+11-25 18:35:28.384 sdkl [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-25 18:35:28.385 sdkl [beacon.signal] |AppCompileComplete --------> Duration(274 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-25 18:35:28.430 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(888 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+11-25 18:35:30.411 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-25 18:35:30.759 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2647 ms : 2373 ms)
+[ScFilmTask] films <-  200 ( 6)
+[ScFilmTask] series <-  200 ( 5)
+[ScScene] movies & series: ok ( 11)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFeedTask] order television cached ( 24)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+11-25 18:35:34.479 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 2193
+11-25 18:35:34.480 app  [beacon.signal] |AppExitComplete -----------> Duration(115 ms)
+11-25 18:35:34.480 app  [beacon.header] __________________________________________
+11-25 18:35:34.480 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-25 18:35:34.480 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-25 18:35:34.480 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(10 ms)
+11-25 18:35:34.480 app  [beacon.report] |AppSplashComplete ---------> Duration(51 ms)
+11-25 18:35:34.480 app  [beacon.report] |AppCompileInitiate --------> TimeBase(0 ms)
+11-25 18:35:34.480 app  [beacon.report] |AppCompileComplete --------> Duration(274 ms)
+11-25 18:35:34.480 app  [beacon.report] |AppExitInitiate -----------> TimeBase(7099 ms)
+11-25 18:35:34.480 app  [beacon.report] |AppExitComplete -----------> Duration(115 ms)
+11-25 18:35:34.480 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:35:34.480 app  [beacon.report] |AppLaunchChainComplete ----> Duration(1162 ms)
+11-25 18:35:34.480 app  [beacon.footer] __________________________________________
+11-25 18:35:36.430 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:35:36.431 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:35:36.437 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(7 ms)
+11-25 18:35:36.443 app  [beacon.signal] |AppSplashComplete ---------> Duration(6 ms)
+11-25 18:35:36.447 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 2193
+11-25 18:35:37.098 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:35:37.121 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:35:37.154 sdkl [beacon.signal] |AppCompileComplete --------> Duration(55 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-25 18:35:37.288 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(710 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+11-25 18:35:39.107 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+[ScFilmTask] series <-  200 ( 5)
+[ScFilmTask] films <-  200 ( 6)
+11-25 18:35:39.412 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2314 ms : 2166 ms)
+[ScScene] movies & series: ok ( 11)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order television cached ( 24)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+[ScFilmTask] play fixture-pass-only <-  403
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 45 series= 8
+[ScFilmTask] play fixture-pass-only <-  403
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8
+[ScFilmTask] play fixture-locked <-  503
+[ScFilmTask] play fixture-ten <-  401
+[ScFilmTask] series fixture-chronicles <-  200 ( 2 seasons)
+[ScFilmTask] episodes fixture-chronicles s 1 p 1 <-  200 ( 3; page  1/ 1)
+[ScFilmTask] play fixture-chronicles-s1e2 <-  403
+11-25 18:37:25.585 sdkl [beacon.signal] |VODStartInitiate ----------> TimeBase(107423 ms)
+11-25 18:37:25.586 sdkl [beacon.signal] |VODStartComplete ----------> Duration(909 ms)
+[ScFilmTask] play fixture-chronicles-s1e2 <-  403
+[ScFilmTask] play fixture-chronicles-s1e2 <-  200
+11-25 18:38:08.234 sdkl [beacon.signal] |VODStartInitiate ----------> TimeBase(149752 ms)
+11-25 18:38:08.234 sdkl [beacon.signal] |VODStartComplete ----------> Duration(1229 ms)
+11-25 18:38:27.966 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 2193
+11-25 18:38:27.968 app  [beacon.signal] |AppExitComplete -----------> Duration(479 ms)
+11-25 18:38:27.969 app  [beacon.header] __________________________________________
+11-25 18:38:27.969 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-25 18:38:27.969 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-25 18:38:27.969 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(7 ms)
+11-25 18:38:27.969 app  [beacon.report] |AppSplashComplete ---------> Duration(6 ms)
+11-25 18:38:27.969 app  [beacon.report] |AppCompileInitiate --------> TimeBase(1 ms)
+11-25 18:38:27.969 app  [beacon.report] |AppCompileComplete --------> Duration(55 ms)
+11-25 18:38:27.969 app  [beacon.report] |AppExitInitiate -----------> TimeBase(171060 ms)
+11-25 18:38:27.969 app  [beacon.report] |AppExitComplete -----------> Duration(479 ms)
+11-25 18:38:27.969 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:38:27.969 app  [beacon.report] |AppLaunchChainComplete ----> Duration(858 ms)
+11-25 18:38:27.969 app  [beacon.footer] __________________________________________
+11-25 18:38:30.531 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:38:30.535 app  [beacon.signal] |AppCompileInitiate --------> TimeBase(4 ms)
+11-25 18:38:30.536 app  [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:38:30.545 app  [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-25 18:38:30.548 app  [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-25 18:38:30.566 app  [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 20 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+11-25 18:38:30.568 app  [scrpt.ctx.app.skip] 'dev' v3.5.10: UI entry point found in source/main.brs - compiling nothing else for 'mySDAtv'
+11-25 18:38:30.568 app  [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 1 ms (BCVer:0), thrd 2315
+11-25 18:38:30.568 app  [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-25 18:38:30.620 app  [beacon.signal] |AppCompileComplete --------> Duration(86 ms)
+11-25 18:38:30.666 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:38:30.666 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:38:30.674 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(8 ms)
+11-25 18:38:30.681 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 4178
+11-25 18:38:30.724 app  [beacon.signal] |AppSplashComplete ---------> Duration(51 ms)
+11-25 18:38:31.516 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:38:31.536 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:38:31.550 sdkl [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-25 18:38:31.554 sdkl [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-25 18:38:31.582 sdkl [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 31 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+BRIGHTSCRIPT: WARNING: unused variable 'd' in function 'scqrremainder' in pkg:/source/ScQr.brs(240)
+Displayed 1 of 1 warnings
+11-25 18:38:31.786 sdkl [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 204 ms (BCVer:0), thrd 4263
+11-25 18:38:31.788 sdkl [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-25 18:38:31.789 sdkl [beacon.signal] |AppCompileComplete --------> Duration(273 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-25 18:38:31.837 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(897 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+11-25 18:38:33.553 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-25 18:38:33.892 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2376 ms : 2102 ms)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFilmTask] films <-  200 ( 2)
+[ScFilmTask] series <-  200 ( 0)
+[ScScene] movies & series: ok ( 2)
+[ScFeedTask] order television cached ( 24)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+11-25 18:38:37.843 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 4178
+11-25 18:38:37.845 app  [beacon.signal] |AppExitComplete -----------> Duration(118 ms)
+11-25 18:38:37.845 app  [beacon.header] __________________________________________
+11-25 18:38:37.845 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-25 18:38:37.845 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-25 18:38:37.845 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(8 ms)
+11-25 18:38:37.845 app  [beacon.report] |AppSplashComplete ---------> Duration(51 ms)
+11-25 18:38:37.845 app  [beacon.report] |AppCompileInitiate --------> TimeBase(0 ms)
+11-25 18:38:37.845 app  [beacon.report] |AppCompileComplete --------> Duration(273 ms)
+11-25 18:38:37.845 app  [beacon.report] |AppExitInitiate -----------> TimeBase(7061 ms)
+11-25 18:38:37.845 app  [beacon.report] |AppExitComplete -----------> Duration(118 ms)
+11-25 18:38:37.845 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:38:37.845 app  [beacon.report] |AppLaunchChainComplete ----> Duration(1171 ms)
+11-25 18:38:37.845 app  [beacon.footer] __________________________________________
+11-25 18:38:39.797 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:38:39.797 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:38:39.804 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(7 ms)
+11-25 18:38:39.805 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 4178
+11-25 18:38:39.832 app  [beacon.signal] |AppSplashComplete ---------> Duration(28 ms)
+11-25 18:38:40.356 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:38:40.377 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:38:40.414 sdkl [beacon.signal] |AppCompileComplete --------> Duration(58 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-25 18:38:40.559 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(602 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+11-25 18:38:42.293 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-25 18:38:42.570 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2214 ms : 2054 ms)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFilmTask] films <-  200 ( 2)
+[ScFilmTask] series <-  200 ( 0)
+[ScScene] movies & series: ok ( 2)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order television cached ( 24)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 45 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8
+[ScFilmTask] play test-movie <-  401
+11-25 18:39:48.728 sdkl [beacon.signal] |VODStartInitiate ----------> TimeBase(65438 ms)
+11-25 18:39:48.728 sdkl [beacon.signal] |VODStartComplete ----------> Duration(2770 ms)
+11-25 18:53:32.917 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 4178
+11-25 18:53:32.918 app  [beacon.signal] |AppExitComplete -----------> Duration(91 ms)
+11-25 18:53:32.918 app  [beacon.header] __________________________________________
+11-25 18:53:32.918 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-25 18:53:32.918 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-25 18:53:32.918 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(7 ms)
+11-25 18:53:32.918 app  [beacon.report] |AppSplashComplete ---------> Duration(28 ms)
+11-25 18:53:32.918 app  [beacon.report] |AppExitInitiate -----------> TimeBase(893030 ms)
+11-25 18:53:32.918 app  [beacon.report] |AppExitComplete -----------> Duration(91 ms)
+11-25 18:53:32.918 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:53:32.918 app  [beacon.footer] __________________________________________
+11-25 18:53:35.374 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:53:35.379 app  [beacon.signal] |AppCompileInitiate --------> TimeBase(4 ms)
+11-25 18:53:35.384 app  [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:53:35.393 app  [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-25 18:53:35.396 app  [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-25 18:53:35.413 app  [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 20 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+11-25 18:53:35.415 app  [scrpt.ctx.app.skip] 'dev' v3.5.10: UI entry point found in source/main.brs - compiling nothing else for 'mySDAtv'
+11-25 18:53:35.415 app  [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 1 ms (BCVer:0), thrd 2315
+11-25 18:53:35.416 app  [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-25 18:53:35.470 app  [beacon.signal] |AppCompileComplete --------> Duration(91 ms)
+11-25 18:53:35.514 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:53:35.514 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:53:35.522 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(8 ms)
+11-25 18:53:35.529 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 8237
+11-25 18:53:35.561 app  [beacon.signal] |AppSplashComplete ---------> Duration(39 ms)
+11-25 18:53:36.120 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:53:36.141 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:53:36.155 sdkl [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-25 18:53:36.159 sdkl [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-25 18:53:36.193 sdkl [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 38 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+BRIGHTSCRIPT: WARNING: unused variable 'd' in function 'scqrremainder' in pkg:/source/ScQr.brs(240)
+Displayed 1 of 1 warnings
+11-25 18:53:36.403 sdkl [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 209 ms (BCVer:0), thrd 8312
+11-25 18:53:36.404 sdkl [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-25 18:53:36.406 sdkl [beacon.signal] |AppCompileComplete --------> Duration(286 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-25 18:53:36.450 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(650 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+11-25 18:53:38.406 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-25 18:53:38.498 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2379 ms : 2093 ms)
+[ScFilmTask] films <-  200 ( 6)
+[ScFilmTask] series <-  200 ( 5)
+[ScScene] movies & series: ok ( 11)
+[ScFeedTask] order television cached ( 24)
+[ScFeedTask] order languages cached ( 16)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFeedTask] order radio cached ( 10)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+11-25 18:53:42.836 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 8237
+11-25 18:53:42.837 app  [beacon.signal] |AppExitComplete -----------> Duration(232 ms)
+11-25 18:53:42.837 app  [beacon.header] __________________________________________
+11-25 18:53:42.837 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-25 18:53:42.837 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-25 18:53:42.837 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(8 ms)
+11-25 18:53:42.837 app  [beacon.report] |AppSplashComplete ---------> Duration(39 ms)
+11-25 18:53:42.837 app  [beacon.report] |AppCompileInitiate --------> TimeBase(0 ms)
+11-25 18:53:42.837 app  [beacon.report] |AppCompileComplete --------> Duration(286 ms)
+11-25 18:53:42.837 app  [beacon.report] |AppExitInitiate -----------> TimeBase(7091 ms)
+11-25 18:53:42.837 app  [beacon.report] |AppExitComplete -----------> Duration(232 ms)
+11-25 18:53:42.837 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:53:42.837 app  [beacon.report] |AppLaunchChainComplete ----> Duration(936 ms)
+11-25 18:53:42.837 app  [beacon.footer] __________________________________________
+11-25 18:53:44.686 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:53:44.688 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:53:44.694 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(7 ms)
+11-25 18:53:44.697 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 8237
+11-25 18:53:44.701 app  [beacon.signal] |AppSplashComplete ---------> Duration(7 ms)
+11-25 18:53:45.268 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:53:45.289 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:53:45.324 sdkl [beacon.signal] |AppCompileComplete --------> Duration(56 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-25 18:53:45.467 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(627 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+11-25 18:53:47.174 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+[ScFilmTask] films <-  200 ( 6)
+[ScFilmTask] series <-  200 ( 5)
+11-25 18:53:47.504 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2236 ms : 2084 ms)
+[ScScene] movies & series: ok ( 11)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFeedTask] order television cached ( 24)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+[ScFilmTask] play fixture-paid <-  403
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 45 series= 8
+[ScFilmTask] play fixture-paid <-  403
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8
+[ScFilmTask] play fixture-paid <-  500
+[ScFilmTask] play fixture-paid <-  403
+[ScFilmTask] play fixture-paid <-  403
+[ScFilmTask] play fixture-paid <-  403
+[ScFilmTask] play fixture-paid <-  401
+11-25 18:55:24.923 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 8237
+11-25 18:55:24.925 app  [beacon.signal] |AppExitComplete -----------> Duration(91 ms)
+11-25 18:55:24.925 app  [beacon.header] __________________________________________
+11-25 18:55:24.925 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-25 18:55:24.926 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-25 18:55:24.926 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(7 ms)
+11-25 18:55:24.926 app  [beacon.report] |AppSplashComplete ---------> Duration(7 ms)
+11-25 18:55:24.926 app  [beacon.report] |AppCompileInitiate --------> TimeBase(0 ms)
+11-25 18:55:24.927 app  [beacon.report] |AppCompileComplete --------> Duration(56 ms)
+11-25 18:55:24.927 app  [beacon.report] |AppExitInitiate -----------> TimeBase(100147 ms)
+11-25 18:55:24.927 app  [beacon.report] |AppExitComplete -----------> Duration(91 ms)
+11-25 18:55:24.927 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:55:24.928 app  [beacon.report] |AppLaunchChainComplete ----> Duration(779 ms)
+11-25 18:55:24.928 app  [beacon.footer] __________________________________________
+11-25 18:55:27.896 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:55:27.901 app  [beacon.signal] |AppCompileInitiate --------> TimeBase(5 ms)
+11-25 18:55:27.903 app  [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:55:27.916 app  [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-25 18:55:27.919 app  [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-25 18:55:27.938 app  [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 22 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+11-25 18:55:27.940 app  [scrpt.ctx.app.skip] 'dev' v3.5.10: UI entry point found in source/main.brs - compiling nothing else for 'mySDAtv'
+11-25 18:55:27.940 app  [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 1 ms (BCVer:0), thrd 2315
+11-25 18:55:27.941 app  [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-25 18:55:28.001 app  [beacon.signal] |AppCompileComplete --------> Duration(100 ms)
+11-25 18:55:28.046 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:55:28.046 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:55:28.059 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(13 ms)
+11-25 18:55:28.067 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 9249
+11-25 18:55:28.105 app  [beacon.signal] |AppSplashComplete ---------> Duration(46 ms)
+11-25 18:55:28.686 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:55:28.709 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:55:28.724 sdkl [scrpt.load.mkup] Loading markup dev 'mySDAtv'
+11-25 18:55:28.728 sdkl [scrpt.unload.mkup] Unloading markup dev 'mySDAtv'
+11-25 18:55:28.757 sdkl [scrpt.parse.mkup.time] Parsed markup dev 'mySDAtv' in 33 milliseconds
+
+------ Compiling dev 'mySDAtv' ------
+BRIGHTSCRIPT: WARNING: unused variable 'd' in function 'scqrremainder' in pkg:/source/ScQr.brs(240)
+Displayed 1 of 1 warnings
+11-25 18:55:28.969 sdkl [scrpt.ctx.cmpl.time] Compiled 'mySDAtv', id 'dev' in 211 ms (BCVer:0), thrd 9323
+11-25 18:55:28.970 sdkl [scrpt.proc.mkup.time] Processed markup dev 'mySDAtv' in 0 milliseconds
+11-25 18:55:28.971 sdkl [beacon.signal] |AppCompileComplete --------> Duration(285 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-25 18:55:29.009 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(677 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+11-25 18:55:30.970 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-25 18:55:31.061 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2376 ms : 2090 ms)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFeedTask] order television cached ( 24)
+[ScFilmTask] series <-  200 ( 0)
+[ScFilmTask] films <-  200 ( 2)
+[ScScene] movies & series: ok ( 2)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order languages cached ( 16)
+[ScFeedTask] order radio cached ( 10)
+11-25 18:55:35.191 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 9249
+11-25 18:55:35.193 app  [beacon.signal] |AppExitComplete -----------> Duration(114 ms)
+11-25 18:55:35.193 app  [beacon.header] __________________________________________
+11-25 18:55:35.193 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-25 18:55:35.193 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-25 18:55:35.193 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(13 ms)
+11-25 18:55:35.193 app  [beacon.report] |AppSplashComplete ---------> Duration(46 ms)
+11-25 18:55:35.193 app  [beacon.report] |AppCompileInitiate --------> TimeBase(0 ms)
+11-25 18:55:35.193 app  [beacon.report] |AppCompileComplete --------> Duration(285 ms)
+11-25 18:55:35.193 app  [beacon.report] |AppExitInitiate -----------> TimeBase(7033 ms)
+11-25 18:55:35.193 app  [beacon.report] |AppExitComplete -----------> Duration(114 ms)
+11-25 18:55:35.193 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:55:35.193 app  [beacon.report] |AppLaunchChainComplete ----> Duration(963 ms)
+11-25 18:55:35.193 app  [beacon.footer] __________________________________________
+11-25 18:55:37.185 app  [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:55:37.185 app  [beacon.signal] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-25 18:55:37.191 app  [beacon.signal] |AppSplashInitiate ---------> TimeBase(6 ms)
+11-25 18:55:37.199 app  [beacon.signal] |AppSplashComplete ---------> Duration(8 ms)
+11-25 18:55:37.202 app  [scrpt.ctx.run.enter] UI: Entering 'mySDAtv', id 'dev', thrd 9249
+11-25 18:55:37.798 sdkl [beacon.signal] |AppLaunchInitiate ---------> TimeBase(0 ms)
+11-25 18:55:37.820 sdkl [scrpt.cmpl] Compiling 'mySDAtv', id 'dev'
+11-25 18:55:37.856 sdkl [beacon.signal] |AppCompileComplete --------> Duration(58 ms)
+
+------ Running dev 'mySDAtv' main ------
+11-25 18:55:37.990 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(650 ms)
+[ScScene] init
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+[ScFeedTask] tv <-  206 ( 24 channels; mysda order matched  24)
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+11-25 18:55:40.097 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+11-25 18:55:40.191 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(2393 ms : 2238 ms)
+[ScSiteTask] settings <-  200 kept  5 values
+[ScFeedTask] order television cached ( 24)
+[ScFilmTask] films <-  200 ( 2)
+[ScFilmTask] series <-  200 ( 0)
+[ScScene] movies & series: ok ( 2)
+[ScFeedTask] order languages cached ( 16)
+[ScSiteTask] account-qrs <-  200 ( 2 cards)
+[ScFeedTask] order radio cached ( 10)
+[ScFilmTask] play test-movie <-  401
+[ScScheduleTask] 3abn2_pro_live ok=true today= 30 series= 8
+[ScScheduleTask] 3abn2_live ok=true today= 45 series= 8
+[ScScheduleTask] 3abn2_d2d_live ok=true today= 47 series= 8
+[ScScheduleTask] 3abn2_praisehim_live ok=true today= 49 series= 8

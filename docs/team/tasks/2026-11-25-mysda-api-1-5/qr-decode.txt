@@ -1,0 +1,3 @@
+﻿11-account-qr-cards.jpg card 1 (x116,y526): DECODED https://mysda.itulix.com/register
+11-account-qr-cards.jpg card 2 (x540,y526): DECODED https://mysda.itulix.com/donate
+10-churches-qr-page-url.jpg church (x830,y98): DECODED https://mysda.itulix.com/churches/birmingham-first-sda-church

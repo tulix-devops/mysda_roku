@@ -1,0 +1,36 @@
+fixture server on :8787
+18:53:39 GET /api/public/films?per_page=50&page=1 -> 200
+18:53:39 GET /api/public/series?per_page=50&page=1 -> 200
+18:53:47 GET /api/public/films?per_page=50&page=1 -> 200
+18:53:47 GET /api/public/series?per_page=50&page=1 -> 200
+18:53:52 GET /fx/poster/series3.png -> 200
+18:53:52 GET /fx/poster/series2.png -> 200
+18:53:52 GET /fx/poster/series4.png -> 200
+18:53:52 GET /fx/poster/series1.png -> 200
+18:53:52 GET /fx/poster/film6.png -> 200
+18:53:52 GET /fx/poster/film5.png -> 200
+18:53:52 GET /fx/poster/film4.png -> 200
+18:53:52 GET /fx/poster/film3.png -> 200
+18:53:52 GET /fx/poster/film2.png -> 200
+18:53:52 GET /fx/poster/film1.png -> 200
+   play fixture-paid format=json (no token) viewer=in pass=false bought=
+18:53:52 GET /api/films/fixture-paid/play?format=json -> 403
+   play fixture-paid format=json (no token) viewer=in pass=false bought=
+18:53:58 GET /api/films/fixture-paid/play?format=json -> 403
+18:54:14 GET /fx/fail?code=500 -> 200
+18:54:14 GET /api/films/fixture-paid/play?format=json -> 500
+18:54:18 GET /fx/fail?code=0 -> 200
+18:54:18 GET /fx/slow?ms=5000 -> 200
+   play fixture-paid held 5000 ms
+   play fixture-paid format=json (no token) viewer=in pass=false bought=
+18:54:23 GET /api/films/fixture-paid/play?format=json -> 403
+   play fixture-paid held 5000 ms
+   play fixture-paid format=json (no token) viewer=in pass=false bought=
+18:54:47 GET /api/films/fixture-paid/play?format=json -> 403
+18:55:04 GET /fx/slow?ms=0 -> 200
+   play fixture-paid format=json (no token) viewer=in pass=false bought=
+18:55:04 GET /api/films/fixture-paid/play?format=json -> 403
+18:55:04 GET /fx/viewer?is=out -> 200
+   play fixture-paid format=json (no token) viewer=out pass=false bought=
+18:55:04 GET /api/films/fixture-paid/play?format=json -> 401
+18:55:13 GET /fx/reset -> 200

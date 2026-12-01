@@ -1,0 +1,4 @@
+QR decode after Q9 (2026-11-23, jsQR via ../2026-11-19-live-dvr-login-qr/tools/to-rgba.ps1 + decode-qr.js, 164x164 crops):
+  screenshots/11-account-cards-q9.jpg  join (x116,y526): DECODED https://apps.mysdatv.com/register/
+  screenshots/11-account-cards-q9.jpg  give (x540,y526): DECODED https://mysda.itulix.com/donate
+  screenshots/12-login-cards-q9.jpg    join (x116,y526): DECODED https://apps.mysdatv.com/register/ (first shot, before the subtitle fix; same cards)

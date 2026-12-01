@@ -1,0 +1,132 @@
+# review-2 pin 2026-11-25T02:40:20+04:00
+HEAD 8563c5635eaadc0a356aafd76fffa7b41a9b1d3f
+ M components/sc/ScPlayer.brs
+ M components/sc/ScScene.brs
+ M components/sc/ScScene.xml
+ M components/sc/screens/ScAccount.brs
+ M components/sc/screens/ScAccount.xml
+ M components/sc/screens/ScCatchup.brs
+ M components/sc/screens/ScCatchup.xml
+ M components/sc/screens/ScChurches.brs
+ M components/sc/screens/ScChurches.xml
+ M components/sc/screens/ScHome.brs
+ M components/sc/screens/ScSignIn.brs
+ M components/sc/screens/ScSignIn.xml
+ M components/sc/tasks/ScAuthTask.brs
+ M components/sc/tasks/ScAuthTask.xml
+ M components/sc/tasks/ScChurchTask.brs
+ M components/sc/tasks/ScChurchTask.xml
+ M components/sc/tasks/ScFeedTask.brs
+ M components/sc/tasks/ScFeedTask.xml
+ M components/sc/widgets/ScQrCard.brs
+ M components/sc/widgets/ScQrCard.xml
+ M docs/team/knowledge/mysdatv-live-recordings-and-qr-contract.md
+ M docs/team/knowledge/mysdatv-public-api-churches-contract.md
+ M source/ScData.brs
+ M source/ScGlobals.brs
+ M source/ScLinks.brs
+ M source/ScNet.brs
+ M source/ScUi.brs
+ M tools/deploy.ps1
+?? components/sc/screens/ScSeries.brs
+?? components/sc/screens/ScSeries.xml
+?? components/sc/tasks/ScFilmTask.brs
+?? components/sc/tasks/ScFilmTask.xml
+?? components/sc/tasks/ScSiteTask.brs
+?? components/sc/tasks/ScSiteTask.xml
+?? docs/team/tasks/2026-11-23-api-docs-check/
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/
+?? platforms.yaml
+## sha256 of every changed or untracked source file (screenshots excluded)
+bfbc5e0fb58a997da1d11f05d61c216aa46121ea2850e611e6d00e0a2b6dfb93 *components/sc/ScPlayer.brs
+309609b0588f956970c70abb6b30a628720eeeab2633e92fd2b0b6e3f8519c5c *components/sc/ScScene.brs
+427fd407f7abcd2b938a28f589419aa49b041cd931932165a0ea97ce1c622384 *components/sc/ScScene.xml
+977dc15be764c289b34425448bb118e99927914e9994a38b83dd20aa99ed56cb *components/sc/screens/ScAccount.brs
+96cc91fdcdbcdd3e355e09eba0c1a9e7004469e6423d6525cd01292c66f0562e *components/sc/screens/ScAccount.xml
+e07a807923034e3c6295ce05a0dbdb519b773feb2411c14ff5cb5f9a73115efd *components/sc/screens/ScCatchup.brs
+e32c42b77cb5fbf6af54fa23f25ff4c0c7b1e902c7fd3aa245b77536f7112dd3 *components/sc/screens/ScCatchup.xml
+91128a68a2b4cbf9e854a0ff8f417268ae357a827993d8bdd8a656b65243aef5 *components/sc/screens/ScChurches.brs
+a3d673b573ddb294518be1952de72bdad0689be899b10e1e032ce1a470fe2032 *components/sc/screens/ScChurches.xml
+070553e4b9e498b6773e9f2bc1a45b18778aa855f4d52d61213be4b9837a38c3 *components/sc/screens/ScHome.brs
+2d1ba24caccfacecd60c89a037237764f6530230f99f98d2f90cfc351bd77a49 *components/sc/screens/ScSignIn.brs
+97d163e5b0a9fb9a3ba443787890bcec1f8bfac450ec379fe042f90340d51c8e *components/sc/screens/ScSignIn.xml
+3d18e73cce013cd2b5122e921aee9a4433c47afdaeb1891b81c21c3606cdb401 *components/sc/tasks/ScAuthTask.brs
+0160d157fc314fe86c66546f01dc552a8bc11d7f853663d80f384552910d5b30 *components/sc/tasks/ScAuthTask.xml
+abf480d989dda6b06a095fece9b6a6f07931f586bf26847adfe6e08c07f3dbdf *components/sc/tasks/ScChurchTask.brs
+384791831aab903d56ebfe0eec499bceca855d71994526c71712d0d56ab75ffd *components/sc/tasks/ScChurchTask.xml
+0992b968faa50153a21768b760b753316dcb86660dc7f60907ba4c3a3455b758 *components/sc/tasks/ScFeedTask.brs
+acf0a2d19b9835f12360874d99677052777365533087df39dcf81a30e3524f76 *components/sc/tasks/ScFeedTask.xml
+49eb51fc6477b2ddf63af3aafbd67c0b1892e74ae742833d0e10554bed1cb310 *components/sc/widgets/ScQrCard.brs
+41ef3ec8a3ab384460c6ceab7cae68f7d4a28bc1b046b509ae4106e5fa9d9471 *components/sc/widgets/ScQrCard.xml
+ee3f990a7af8104d1be4be9d4558722f6d03513c0f6372fd08cde72912012eee *docs/team/knowledge/mysdatv-live-recordings-and-qr-contract.md
+fd7fe45bfa3bf9666bcf2b0d9adde9001a8972056a5ce07a2b57e187510fde73 *docs/team/knowledge/mysdatv-public-api-churches-contract.md
+cab5f95fc1aa1ef4ec5488e92ab3cf3ea37fc9266e904cb2022085e331679d83 *source/ScData.brs
+8df6487ef8302a23bac427dc2f82668b4782ed267995fe52d528b9b3bf2d9055 *source/ScGlobals.brs
+ea0d4716f5622978e9fe32734cdc14e45e1a00f536b2e207e9c6fa5b294e9a94 *source/ScLinks.brs
+560e0b0e941ea37c18b8d7052d25b136e4d90bfb53089d3e741c4940cd58d231 *source/ScNet.brs
+355cd62e54591d6dd36260b218ad0ee69e855c4b781168dc2b8b41785c80bd62 *source/ScUi.brs
+ebe5e34fad7bef0e6cbffdc33db6e9359cb5c50c9951ff05220e2799d5c1ff3a *tools/deploy.ps1
+94d07fa6b3e28bd1ea21ee5c22046d2e0a61f04ff7d4ce3d5a0a4869729c4926 *components/sc/screens/ScSeries.brs
+bb2cd8dac5eee004e67f2c786c0fc03b4b0a7e245fc40ceaa0f1b2e1bf113f6b *components/sc/screens/ScSeries.xml
+c09720ea4897b89090ce92babe3dbd1b392d3cb948d7420bd37766a1e181861e *components/sc/tasks/ScFilmTask.brs
+5877e0c56e8cdb25bade051f3dbe939cc797f261878366bab867181ec84abe28 *components/sc/tasks/ScFilmTask.xml
+58a4258648a59c85d8509c8895bd323c4471134e42dd057317d0f0a5b146fef5 *components/sc/tasks/ScSiteTask.brs
+b56960bc57aec7c083450d9485a07189bede2c1193a5a4176ea2f0722e2bcfb1 *components/sc/tasks/ScSiteTask.xml
+32641b35732aaccb75430b9228be7ed31e4199b10f4f9e3ca3bb681cde5bf607 *docs/team/tasks/2026-11-23-api-docs-check/evidence/openapi-2026-11-23.json
+a34b5f6cb72660f578392160fbb6412df64b63816a195372add831531522c161 *docs/team/tasks/2026-11-23-api-docs-check/evidence/probe-log.txt
+cb64e6235799d6f0385919e6bdf20a195787d48b1c4b489ad95e66510bf8aa22 *docs/team/tasks/2026-11-23-api-docs-check/report.md
+8e7089c9432e2137f0776a914762d6bc2a0fc23360d6a37fe259bdd246a4f10b *docs/team/tasks/2026-11-23-api-docs-check/tools/probe.js
+8ad90cc7d469346d9ea2afe4b60aa449ca7289a18cea26068b897719a9b0037a *docs/team/tasks/2026-11-23-roku-api-rewrite/device-log-1.txt
+ceb0f841bef8ed557aef6ac3985b50b928657b4a07141a923a481ce60ec862d1 *docs/team/tasks/2026-11-23-roku-api-rewrite/device-log-2.txt
+fe4d7c7ad05b65db1145493a4e1e76f4e4f554fefbcbe65ffe3618942d39a517 *docs/team/tasks/2026-11-23-roku-api-rewrite/device-log-4.txt
+912dcc1d8f59eca4637a927160460dec2754768458c30bfe3c294a99f223441f *docs/team/tasks/2026-11-23-roku-api-rewrite/device-log-5.txt
+08f11546b13bd2940081e166cb8575ca37ff4ac7b6d20b4bef9ac30af51c157c *docs/team/tasks/2026-11-23-roku-api-rewrite/device-log-6.txt
+8a798fd31f1f8346f9914a2c0a862115e2912c3100d158cc0660bba8f30a4f1d *docs/team/tasks/2026-11-23-roku-api-rewrite/plan.md
+00947b032210d870ccb24a1bf6457eee5bbebc50f5f4593bcd7d2390ede0ee8e *docs/team/tasks/2026-11-23-roku-api-rewrite/probe-log-2-raw.txt
+eaabba00c6064185570e2758cc20c4f0ff71cabce94909941dd58e59ecff5ffc *docs/team/tasks/2026-11-23-roku-api-rewrite/probe-log-3-raw.txt
+3f04dac6c7b4141e35a754ba2264c1198b277b4ef486e9835bfffcc1459de936 *docs/team/tasks/2026-11-23-roku-api-rewrite/probe-log-4-raw.txt
+69457f52860c8a644e5788f33e29caa37d6c0286bd29821dec602236d8dd8602 *docs/team/tasks/2026-11-23-roku-api-rewrite/probe-log-raw.txt
+6a2867b5c5a90f2d87548d3060d1aa60b0d1eb94a0e41540a7f67dea3ee8e16c *docs/team/tasks/2026-11-23-roku-api-rewrite/probe-result.md
+06010ec5556f900465278d8a7b0db1b3625df9fee69dd5da78f9de48360acda8 *docs/team/tasks/2026-11-23-roku-api-rewrite/qr-decode-09.txt
+d0bbe1fcb8304a2a7e66f9aa6d5f4d62d95d99a2a3351ab8cc729fda92f69b6d *docs/team/tasks/2026-11-23-roku-api-rewrite/qr-decode-11-12.txt
+8000233e3cf9bffa90f061adf33eaa01dd6d01979afb165a41072574932164e7 *docs/team/tasks/2026-11-23-roku-api-rewrite/redirect-listener-log.txt
+7cdad3caaf67b924f9c8a82fb420fe3f812028ab2fa2f7d2faaddc0d7895e444 *docs/team/tasks/2026-11-23-roku-api-rewrite/report-roku.md
+8371e570c9c647d7367ee912f5e14cd0132a43f781072fc96caea67bcd33b3ba *docs/team/tasks/2026-11-23-roku-api-rewrite/review-2-pin.txt
+5aface4362f3b76ef33034b9f451c3720d67b1ba4d9770334b26fbaf1db2c35e *docs/team/tasks/2026-11-23-roku-api-rewrite/review-2.md
+315f9245e9110e35fc1d7187a1780f5bdde9f3a2eab153d5b31350a84ae404e5 *docs/team/tasks/2026-11-23-roku-api-rewrite/review-3-pin.txt
+45ad8cb18e283fda80817efd4f5e22d0abf4964632cd025e8179c3bdfe744f70 *docs/team/tasks/2026-11-23-roku-api-rewrite/review-3.md
+03dae7d4b826d3e2110df74f98feeed5e264a5cc9d3ecec23d3c819aa6956840 *docs/team/tasks/2026-11-23-roku-api-rewrite/review-4-pin.txt
+7609b08be8846ed4382ac1ea1fd72b981db0a5e685f735b7254c591a95118a27 *docs/team/tasks/2026-11-23-roku-api-rewrite/review-4.md
+1316434f396f28806dcbbc2402fc5624e9afe9520a5277ddea787c28a2ea2a4f *docs/team/tasks/2026-11-23-roku-api-rewrite/review-5-pin.txt
+47ae5a8a38a5cae8a3f4d5241d92a58250b771bba701347d04e06135a3f6397e *docs/team/tasks/2026-11-23-roku-api-rewrite/review-5.md
+dab0984abab35416cb7c772b0a3ad6e589b5473f9cfe4887961d1dbbb85e7f96 *docs/team/tasks/2026-11-23-roku-api-rewrite/review-pin.txt
+138d2c5699e02382e633ca0ee1bb2dc3008433a9176136ec3c8528cc703e19aa *docs/team/tasks/2026-11-23-roku-api-rewrite/review.md
+6d126e5dedd2d818b04d9760b3a5cd9affe6c8afe4e23be8808cfb46af9116b9 *docs/team/tasks/2026-11-23-roku-api-rewrite/server-fault-check-purchase-500.md
+6ac5e4f3cf3828640682a6634ce255554264fd20c6f046e17cb3717006456de4 *docs/team/tasks/2026-11-23-roku-api-rewrite/signin-log-2-raw.txt
+8b5c15e6375614a829bfddfac324361fa9f7adfa328c5e3c0ce066debdb8fe06 *docs/team/tasks/2026-11-23-roku-api-rewrite/signin-log-raw.txt
+697db8b1143fad9a019e9c0af1f167c5416f6d95aaaa035ce3d2a4487f923863 *docs/team/tasks/2026-11-23-roku-api-rewrite/tools/ScProbeTask.brs.txt
+ddd05381cbad5ac3640f2522662b8aa01ab5f5117bea8243e9a09034a629de70 *docs/team/tasks/2026-11-23-roku-api-rewrite/tools/ScProbeTask.xml.txt
+cc389ff6b0b740febc466ed0b3cd3522d2a0b7f8a77998b200ac9e68711bfad1 *docs/team/tasks/2026-11-23-roku-api-rewrite/tools/account-text-fit.js
+0653344a44229af9b3511a907064ef0727ba105a2027c7d94effe0f451e984eb *docs/team/tasks/2026-11-23-roku-api-rewrite/tools/apps-site-probe.js
+dd836e9007a2fb122a993aeff292aa8a8998ceaeae3cc2c70d96f106b15640e3 *docs/team/tasks/2026-11-23-roku-api-rewrite/tools/apps-site-subscribe.js
+c9238955d7a3474c61ea676f17dc33883a73bb5d385a1af3030c819b7246bc44 *docs/team/tasks/2026-11-23-roku-api-rewrite/tools/bsc-check.sh
+3280d79dc7d449a61c91d9830ca8c3ce917bc376040f57fc88d098353d0a5cd4 *docs/team/tasks/2026-11-23-roku-api-rewrite/tools/channel-join-probe.js
+1649598de16d78b3c63821ef9ae4e01a834d09cc3ae00401afa4ff67becd91d4 *docs/team/tasks/2026-11-23-roku-api-rewrite/tools/redirect-auth-listener.js
+7b507e5c5b7d71b90b732e49b219086dcd0c7bdfd9d1e34241f818304781dd4f *docs/team/tasks/2026-11-23-roku-api-rewrite/tools/roku-log-stream.ps1
+05bd951a03fc54cb42ebbf88eacc5c6f0943ed5c52d377cc8d7378b75f521c00 *docs/team/tasks/2026-11-23-roku-api-rewrite/tools/roku-log.ps1
+f92b4e7fd9447ffb71c024018c65564d110231f392fbe6f1ab9fa6d87e1499a3 *docs/team/tasks/2026-11-23-roku-api-rewrite/tools/url-pattern-test.js
+b643cb67669ae8878bddf213f284643a024a90b8a339cc8ceb62de50607d8499 *docs/team/tasks/2026-11-25-mysda-api-1-5/device-log-1.txt
+1386df7358c8d1e711f020cf70304f9c22f18fa8e1fce604f36d3b6793bcb1ef *docs/team/tasks/2026-11-25-mysda-api-1-5/fixture-server-log-2.txt
+3f9bf96cc51fa1cf824885fed6dae6089cbf220710ae52a11b75677e36102e03 *docs/team/tasks/2026-11-25-mysda-api-1-5/fixture-server-log.txt
+99ba89d7b1072625bedfbb8a1652ad9b2623000ab4c0b96a1128708afe349e10 *docs/team/tasks/2026-11-25-mysda-api-1-5/media-player-film.xml
+36bd030f976b5016dbba3d3757fc66ecb3bb9bc6b0c1433e9b4e0d60cffddb8c *docs/team/tasks/2026-11-25-mysda-api-1-5/media-player-s1e1.xml
+e919f38508eb8595a95107d70fbab0c50944e37b0f910883d2dd43a4588055a5 *docs/team/tasks/2026-11-25-mysda-api-1-5/media-player-s1e2.xml
+de54102509c21ef8790cfda4b1458bcc5ecd37d5d9914e293dea03b610a6d6c0 *docs/team/tasks/2026-11-25-mysda-api-1-5/plan.md
+856abe1f0d56afd0a490c004621e6ffb906e82b1d80e649d3993831397ad1225 *docs/team/tasks/2026-11-25-mysda-api-1-5/qr-decode.txt
+fef907f406040d783643b4e75896c55ceb36f2b09588c4940d17b7e092b9397f *docs/team/tasks/2026-11-25-mysda-api-1-5/report-roku.md
+2a19dd72785dfb9361d956f95e26108aaf57ef30556eb412029bb73fbfab3667 *docs/team/tasks/2026-11-25-mysda-api-1-5/review-2-pin.txt
+4f180e0662a508a4c3e55b8717becef8f8376b02f978ed7b3f967c6973db74ad *docs/team/tasks/2026-11-25-mysda-api-1-5/review-pin.txt
+05d588ab601b7b389feed918e825977e1455f5465a5e9ede766d90fac82701aa *docs/team/tasks/2026-11-25-mysda-api-1-5/review.md
+ed3b8e732da880a8144ffd30c7ebe4981e15c6f76b5b62986989ca9bf9e58b96 *docs/team/tasks/2026-11-25-mysda-api-1-5/tools/fixture-server.js
+29505a1ab28c413aee3ebd23c8205209072bd7fca2bf9ef2790ce253952f49de *platforms.yaml

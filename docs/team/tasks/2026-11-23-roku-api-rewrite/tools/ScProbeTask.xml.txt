@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- T16 step 0 - TEMPORARY token probe, never committed. -->
+<component name="ScProbeTask" extends="Task">
+  <interface>
+    <field id="done" type="boolean" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/ScTime.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScData.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ScNet.brs" />
+  <script type="text/brightscript" uri="pkg:/components/sc/tasks/ScProbeTask.brs" />
+</component>

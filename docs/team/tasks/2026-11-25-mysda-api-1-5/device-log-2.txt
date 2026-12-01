@@ -1,0 +1,23 @@
+﻿11-24 23:04:08.812 sdkl [beacon.signal] |AppLaunchChainComplete ----> Duration(875 ms)
+[ScScene] init
+[ScFeedTask] lang <-  206 ( 16 channels; mysda order matched  15)
+[ScScene] boot watchdog: entering with  2 feed(s) out
+11-24 23:04:21.105 sdkl [beacon.signal] |AppLaunchComplete ---------> Pending Render Pass
+[ScFilmTask] series <-  200 ( 5)
+[ScFeedTask] radio <-  206 ( 10 channels; mysda order matched  10)
+11-24 23:04:22.225 sdkl [beacon.signal] |AppLaunchComplete ---------> Duration(13715 ms : 13458 ms)
+11-24 23:04:24.550 app  [scrpt.ctx.run.exit] UI: Exiting 'mySDAtv', id 'dev', EXIT_USER_NAV, thrd 28126
+11-24 23:04:24.552 app  [beacon.signal] |AppExitComplete -----------> Duration(107 ms)
+11-24 23:04:24.552 app  [beacon.header] __________________________________________
+11-24 23:04:24.552 app  [beacon.report] |AppLaunchInitiate ---------> TimeBase(0 ms), InstantOn
+11-24 23:04:24.552 app  [beacon.report] |AppLaunchComplete ---------> Pended without Render
+11-24 23:04:24.552 app  [beacon.report] |AppSplashInitiate ---------> TimeBase(9 ms)
+11-24 23:04:24.552 app  [beacon.report] |AppSplashComplete ---------> Duration(69 ms)
+11-24 23:04:24.552 app  [beacon.report] |AppCompileInitiate --------> TimeBase(1 ms)
+11-24 23:04:24.552 app  [beacon.report] |AppCompileComplete --------> Duration(256 ms)
+11-24 23:04:24.552 app  [beacon.report] |AppExitInitiate -----------> TimeBase(16765 ms)
+11-24 23:04:24.552 app  [beacon.report] |AppExitComplete -----------> Duration(107 ms)
+11-24 23:04:24.552 app  [beacon.report] |AppLaunchChainInitiate ----> TimeBase(NotApplicable)
+11-24 23:04:24.552 app  [beacon.report] |AppLaunchChainComplete ----> Duration(1132 ms)
+11-24 23:04:24.552 app  [beacon.footer] __________________________________________
+

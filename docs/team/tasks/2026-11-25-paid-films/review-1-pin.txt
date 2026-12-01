@@ -1,0 +1,182 @@
+# review-1 pin, 2026-11-25T22:41:09+04:00
+ M components/sc/ScPlayer.brs
+ M components/sc/ScScene.brs
+ M components/sc/ScScene.xml
+ M components/sc/screens/ScAccount.brs
+ M components/sc/screens/ScAccount.xml
+ M components/sc/screens/ScCatchup.brs
+ M components/sc/screens/ScCatchup.xml
+ M components/sc/screens/ScChurches.brs
+ M components/sc/screens/ScChurches.xml
+ M components/sc/screens/ScHome.brs
+ M components/sc/screens/ScSignIn.brs
+ M components/sc/screens/ScSignIn.xml
+ M components/sc/tasks/ScAuthTask.brs
+ M components/sc/tasks/ScAuthTask.xml
+ M components/sc/tasks/ScChurchTask.brs
+ M components/sc/tasks/ScChurchTask.xml
+ M components/sc/tasks/ScFeedTask.brs
+ M components/sc/tasks/ScFeedTask.xml
+ M components/sc/widgets/ScNav.brs
+ M components/sc/widgets/ScNav.xml
+ M components/sc/widgets/ScQrCard.brs
+ M components/sc/widgets/ScQrCard.xml
+ M docs/team/knowledge/mysdatv-live-recordings-and-qr-contract.md
+ M docs/team/knowledge/mysdatv-public-api-churches-contract.md
+ M source/ScData.brs
+ M source/ScGlobals.brs
+ M source/ScLinks.brs
+ M source/ScNet.brs
+ M source/ScUi.brs
+ M tools/build-sc-assets.ps1
+ M tools/deploy.ps1
+?? components/sc/screens/ScMovies.brs
+?? components/sc/screens/ScMovies.xml
+?? components/sc/screens/ScSeries.brs
+?? components/sc/screens/ScSeries.xml
+?? components/sc/tasks/ScFilmTask.brs
+?? components/sc/tasks/ScFilmTask.xml
+?? components/sc/tasks/ScSiteTask.brs
+?? components/sc/tasks/ScSiteTask.xml
+?? components/sc/widgets/ScBuyPopup.brs
+?? components/sc/widgets/ScBuyPopup.xml
+?? docs/team/knowledge/mysdatv-api-1-5-contract.md
+?? docs/team/tasks/2026-11-23-api-docs-check/evidence/openapi-2026-11-23.json
+?? docs/team/tasks/2026-11-23-api-docs-check/evidence/probe-log.txt
+?? docs/team/tasks/2026-11-23-api-docs-check/report.md
+?? docs/team/tasks/2026-11-23-api-docs-check/tools/probe.js
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/device-log-1.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/device-log-2.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/device-log-4.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/device-log-5.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/device-log-6.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/plan.md
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/probe-log-2-raw.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/probe-log-3-raw.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/probe-log-4-raw.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/probe-log-raw.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/probe-result.md
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/qr-decode-09.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/qr-decode-11-12.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/redirect-listener-log.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/report-roku.md
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/review-2-pin.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/review-2.md
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/review-3-pin.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/review-3.md
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/review-4-pin.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/review-4.md
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/review-5-pin.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/review-5.md
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/review-pin.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/review.md
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/00-signin-failed-owner.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/01-after-owner-signin.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/02-home-hero-3abn.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/03-account-signed-in.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/04-account-help-dialog.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/05-channels-operator-order.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/06-home-bottom-no-films-row.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/07-film-play-404-dialog.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/08-needsub-dialog-apps-site.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/09-account-donate-qr-from-api.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/10-account-signed-out-after-logout.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/11-account-cards-q9.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/screenshots/12-login-cards-q9.jpg
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/server-fault-check-purchase-500.md
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/signin-log-2-raw.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/signin-log-raw.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/tools/ScProbeTask.brs.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/tools/ScProbeTask.xml.txt
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/tools/account-text-fit.js
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/tools/apps-site-probe.js
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/tools/apps-site-subscribe.js
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/tools/bsc-check.sh
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/tools/channel-join-probe.js
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/tools/redirect-auth-listener.js
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/tools/roku-log-stream.ps1
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/tools/roku-log.ps1
+?? docs/team/tasks/2026-11-23-roku-api-rewrite/tools/url-pattern-test.js
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/device-log-1.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/device-log-2.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/device-log-3.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/fixture-server-log-2.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/fixture-server-log-3.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/fixture-server-log-4.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/fixture-server-log-5.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/fixture-server-log.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/media-player-film.xml
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/media-player-n4-after.xml
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/media-player-n4-e1.xml
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/media-player-s1e1.xml
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/media-player-s1e2.xml
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/media-player-tab-film.xml
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/plan.md
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/qr-decode.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/report-roku.md
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/review-2-pin.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/review-2.md
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/review-3-pin.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/review-3.md
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/review-pin.txt
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/review.md
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/00-home.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/01-catchup-movies-series.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/02-film-playing.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/03-series-page-s1.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/04-episode-playing-next-card.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/05-next-episode-playing.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/06-series-season2-pills.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/07-season2-episode48-page2.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/08a-after-up.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/08b-after-right.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/08c-later.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/09-repro-back-up-left.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/10-churches-qr-page-url.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/11-account-qr-cards.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/12-login-qr-cards.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/13-series-gone-404.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/14-series-empty.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/15-series-broken-500.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/16-catchup-series-row.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/17a-fresh-page-up.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/18-season2-page2-loaded.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/19-fixed-back-up-right-season2.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/20-season2-starts-at-e1.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/21-many-seasons-pills-scrolled.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/22-live-api-catchup-empty-movies-series.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/23-live-api-account-cards.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/24-after-seek-loop.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/25-auto-next-after-short-episode.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/26-boot-check.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/27-before-play-s1e1.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/28-boot.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/29-nav-movies.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/30-movies-tab.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/31-series-from-tab.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/32-back-to-tab.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/33-catchup-no-movies.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/34-tab-again.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/35-after-select.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/36-tab-failed.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/37-try-again-ok.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/38-live-empty.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/screenshots/39-live-catchup.jpg
+?? docs/team/tasks/2026-11-25-mysda-api-1-5/tools/fixture-server.js
+?? images/png/sc/nav_movies.png
+?? platforms.yaml
+# sha256 of this round's files
+14264f4fc265be01e971ac36a09a1c67da2035ea2071f92fe255fe7b4e1d0749 *components/sc/tasks/ScFilmTask.brs
+6a48edd35e4c6a0a7584d97185681c6b9aac0cf10b826d9aa44d134f248e7df1 *components/sc/tasks/ScFilmTask.xml
+766e2d072b9cc19c55cd182c731e3188a1055701f553689e5c6a5691d15c439b *source/ScData.brs
+beba6766ba2546140989d6c8210f0227c1bb6f3562beb203a55c18fa7362144a *components/sc/ScScene.brs
+d2c099adc0711c8ad11b01f43e69194c864573d362f6cb54b477ecc2061d1e78 *components/sc/ScScene.xml
+686c649383476e5d7c324e3ff699f18a4c96235957becf50da94a05babbb7683 *components/sc/widgets/ScBuyPopup.brs
+64f8babc2e22233433efdc85a195b1c420c5f49a18c10cbed1369cc48879e407 *components/sc/widgets/ScBuyPopup.xml
+c7c4c4902809b1bc3aca81a4fe2b3f1ab7e0914cc4be904d6afcaf5ad9e52e7c *components/sc/widgets/ScQrCard.brs
+accd4657fb4070c70f74a758e54dc60b6b13f042e9763ee2679b92da9e5c27ac *components/sc/widgets/ScQrCard.xml
+7fba639ca6f1320ec0723b5ea6911c61cc25cd51634ee22435a0ed060fdb2987 *components/sc/screens/ScSeries.brs
+bd63eb52c391a7c1fe09b8d14d935505243717a50d274bb010c5b8a4e85381c2 *components/sc/ScPlayer.brs
+0938bce691512a5fd985bd1a1b9d3d16dfc81757ceaf685776415899840f645e *docs/team/tasks/2026-11-25-paid-films/tools/fixture-server.js
+5b9e711d89f7d0b53f44549d81c936e104d38b2ae44a6ab8e0f576569ab3e4bc *docs/team/tasks/2026-11-25-paid-films/report-roku.md
+b7d25f363a5dbf66bec26ffe59d7b4775cc89bf6cf227c97d235603423e3a5f4 *docs/team/tasks/2026-11-25-paid-films/plan.md

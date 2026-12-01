@@ -1,0 +1,16 @@
+fixture server on :8787
+14:27:40 GET /api/public/films?per_page=50&page=1 -> 200
+14:27:40 GET /api/public/series?per_page=50&page=1 -> 200
+14:28:00 GET /api/public/series?per_page=50&page=1 -> 200
+14:28:00 GET /api/public/films?per_page=50&page=1 -> 200
+14:28:30 GET /fx/poster/series3.png -> 200
+14:28:30 GET /fx/poster/series4.png -> 200
+14:28:30 GET /fx/poster/series2.png -> 200
+14:28:30 GET /fx/poster/series1.png -> 200
+14:28:30 GET /fx/poster/film2.png -> 200
+14:28:30 GET /fx/poster/film1.png -> 200
+14:28:41 GET /api/public/series/fixture-chronicles -> 200
+14:28:41 GET /fx/poster/series1.png -> 200
+14:28:41 GET /fx/poster/series1.png -> 200
+14:28:41 GET /api/public/series/fixture-chronicles/episodes?season=1&per_page=50&page=1 -> 200
+14:28:41 GET /fx/poster/ep-s1e2.png -> 200

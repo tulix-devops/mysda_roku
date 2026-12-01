@@ -1,0 +1,24 @@
+fixture server on :8787
+19:05:44 GET /api/public/films?per_page=50&page=1 -> 200
+19:05:44 GET /api/public/series?per_page=50&page=1 -> 200
+19:05:53 GET /api/public/films?per_page=50&page=1 -> 200
+19:05:53 GET /api/public/series?per_page=50&page=1 -> 200
+19:05:57 GET /fx/poster/series3.png -> 200
+19:05:57 GET /fx/fail?code=500 -> 200
+19:05:57 GET /fx/poster/series4.png -> 200
+19:05:57 GET /fx/poster/series2.png -> 200
+19:05:57 GET /fx/poster/film2.png -> 200
+19:05:57 GET /fx/poster/film3.png -> 200
+19:05:57 GET /fx/poster/film4.png -> 200
+19:05:57 GET /fx/poster/film5.png -> 200
+19:05:57 GET /fx/poster/film6.png -> 200
+19:05:57 GET /fx/poster/series1.png -> 200
+19:05:57 GET /fx/poster/film1.png -> 200
+19:05:57 GET /api/films/fixture-paid/play?format=json -> 500
+19:05:57 GET /api/films/fixture-paid/play?format=json -> 500
+19:06:02 GET /api/films/fixture-paid/play?format=json -> 500
+19:06:20 GET /fx/fail?code=0 -> 200
+   play fixture-paid format=json (no token) viewer=in pass=false bought=
+19:06:21 GET /api/films/fixture-paid/play?format=json -> 403
+19:06:21 GET /fx/fail?code=500 -> 200
+19:06:21 GET /api/films/fixture-paid/play?format=json -> 500
