@@ -558,7 +558,9 @@ end sub
 
 sub buildControls()
     g = m.top.findNode("controls")
-    ' -10, play/pause, +10, centred under the bar, 60 px above the edge.
+    ' -10, play/pause, +10, centred under the bar on y 956: the 92 play
+    ' circle spans 910-1002, 17 px under the knob (867-893) - it overlapped
+    ' the bar before (owner 2026-12-10, T83 rework). Inside action-safe.
     sizes = [76, 92, 76]
     total = 76 + 92 + 76 + 2 * 28
     x = Int((1920 - total) / 2)
@@ -566,7 +568,7 @@ sub buildControls()
     for i = 0 to 2
         d = sizes[i]
         grp = g.createChild("Group")
-        grp.translation = [x, 1080 - 60 - 84 - Int(d / 2)]
+        grp.translation = [x, 956 - Int(d / 2)]
         c = grp.createChild("Poster")
         c.uri = ScGlyph("circle" + d.toStr())
         c.width = d
@@ -679,7 +681,7 @@ sub drawBar()
     if f < 0 then f = 0
     w = Int(1460 * f)
     m.barFill.width = w
-    m.knob.translation = [230 + w - 13, 887]
+    m.knob.translation = [230 + w - 13, 867]
 end sub
 
 ' The episode that comes after this one, from the list it was opened from

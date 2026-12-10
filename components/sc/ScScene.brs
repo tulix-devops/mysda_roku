@@ -59,6 +59,8 @@ sub init()
     m.global.observeField("openFilm", "onOpenFilm")
     m.global.observeField("filmsRetry", "onFilmsRetry")
     m.listsPending = 0
+    ' Both lists answered in full (every page) the last time they were read.
+    m.listsRead = false
     m.filmGen = 0
     m.filmTask = invalid
     m.pendingFilm = invalid
@@ -586,6 +588,7 @@ sub onListDone(msg as object)
     if m.listsPending > 0 then return
     m.filmsListTask = invalid
     m.seriesListTask = invalid
+    m.listsRead = not m.listsFailed
     n = 0
     if m.newFilms <> invalid and m.newFilms.getChildCount() > 0
         m.global.catFilms = m.newFilms
@@ -719,7 +722,8 @@ end sub
 ' ----------------------------------------------------------- buy popup --
 
 ' "Buy + pass" (owner, 2026-11-25): a code for the item's own buy page when
-' it is sold alone (it has a price), and one for the Movies pass. 403:
+' it is sold alone (it has a price), and one for the Movies pass while
+' offersPass() (T83: none when no movie or series has a price tag). 403:
 ' Check payment; 401: Log in (with the same account the phone pays with).
 sub showBuy(film as object, res as object)
     kicker = "Buy this movie"
@@ -732,14 +736,19 @@ sub showBuy(film as object, res as object)
     end if
     buy = res.buyUrl
     if buy = "" and film.hasField("scBuy") then buy = film.scBuy
+    ' No price tag on any movie or series: no Movies pass card and no pass in
+    ' the words; a pass-only item then gets its own buy page, which sells the
+    ' pass too (owner 2026-12-10, T83; the Flutter TVs' rule, T80).
+    pass = offersPass()
     cards = []
     if price > 0 and buy <> "" then cards.push({ kicker: kicker, title: ScPrice(price), body: ScShortUrl(buy), url: buy })
-    if res.passUrl <> ""
+    if pass and res.passUrl <> ""
         per = "Monthly"
         if res.passPrice > 0 then per = ScPrice(res.passPrice) + "/month"
         cards.push({ kicker: "Movies pass", title: per, body: "Every paid movie and series · " + ScShortUrl(res.passUrl), url: res.passUrl })
     else if cards.count() = 0 and buy <> ""
-        ' No pass address in the answer: the item's buy page sells the pass too.
+        ' No pass address in the answer (or no pass offered): the item's buy
+        ' page sells the pass too.
         cards.push({ kicker: "Buy on mySDAtv", title: "Scan to buy", body: ScShortUrl(buy), url: buy })
     end if
     ' No usable link for a code: the words say where to pay instead
@@ -747,7 +756,8 @@ sub showBuy(film as object, res as object)
     how = "scan a code with your phone to pay on mysda.itulix.com"
     if cards.count() = 0 then how = "pay for it on mysda.itulix.com"
     if res.reason = "signIn"
-        body = "Already paid, or have the Movies pass? Log in with that account. Or " + how + "."
+        body = "Already paid? Log in with that account. Or " + how + "."
+        if pass then body = "Already paid, or have the Movies pass? Log in with that account. Or " + how + "."
         buttons = ["Log in", "Not now"]
         actions = ["login", "close"]
     else
@@ -760,6 +770,22 @@ sub showBuy(film as object, res as object)
     m.buy.setFocus(true)
     ScFocusChanged()
 end sub
+
+' The buy popup may offer the Movies pass: a movie or series on Movies &
+' Series is PAID with its own price (the card's price tag; episodes never
+' carry one). With none, no pass (owner 2026-12-10: "If none of the movies or
+' series have price tag We have to hide Movie Pass Widget"). Lists not read
+' in full yet (loading, or a list failed) may hold a priced title: the pass
+' stays, as before.
+function offersPass() as boolean
+    for each f in ScChildren(m.global.catFilms)
+        if f.hasField("scAccess") and f.scAccess = "PAID" and f.scPrice > 0 then return true
+    end for
+    for each s in ScChildren(m.global.catSeries)
+        if s.hasField("scAccess") and s.scAccess = "PAID" and s.scPrice > 0 then return true
+    end for
+    return not m.listsRead
+end function
 
 ' Callers move focus on (a hidden node keeps focus otherwise).
 sub hideBuy()

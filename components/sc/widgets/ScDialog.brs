@@ -60,7 +60,9 @@ sub onSpec()
         m.pills.push(p)
     end for
     by = pad + titleH + 14 + bodyH + 34
-    m.buttonsGroup.translation = [pad, by]
+    ' The row is centred in the panel (owner 2026-12-10, T83).
+    rowW = x - 18
+    m.buttonsGroup.translation = [pad + Int((inner - rowW) / 2), by]
     h = by + 72 + pad
     m.panel.width = w
     m.panel.height = h

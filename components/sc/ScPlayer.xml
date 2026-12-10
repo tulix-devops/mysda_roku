@@ -78,11 +78,11 @@
           <Label id="vodLine" text="" translation="[98, 678]" width="1100" height="60" vertAlign="center" wrap="false" ellipsisText="..." />
           <Label id="vodTitle" text="" translation="[0, 744]" width="1250" height="84" vertAlign="center" wrap="false" ellipsisText="..." />
         </Group>
-        <Label id="posText" text="0:00" translation="[96, 880]" width="110" height="40" vertAlign="center" />
-        <Poster id="barTrack" uri="" translation="[230, 896]" width="1460" height="8" />
-        <Poster id="barFill" uri="" translation="[230, 896]" width="0" height="8" />
-        <Poster id="knob" uri="" translation="[217, 887]" width="26" height="26" />
-        <Label id="durText" text="0:00" translation="[1714, 880]" width="110" height="40" horizAlign="right" vertAlign="center" />
+        <Label id="posText" text="0:00" translation="[96, 860]" width="110" height="40" vertAlign="center" />
+        <Poster id="barTrack" uri="" translation="[230, 876]" width="1460" height="8" />
+        <Poster id="barFill" uri="" translation="[230, 876]" width="0" height="8" />
+        <Poster id="knob" uri="" translation="[217, 867]" width="26" height="26" />
+        <Label id="durText" text="0:00" translation="[1714, 860]" width="110" height="40" horizAlign="right" vertAlign="center" />
         <Group id="controls" />
         <Group id="nextCard" translation="[1404, 670]" visible="false">
           <Poster id="nextPlate" uri="" width="420" height="118" />

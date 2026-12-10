@@ -107,13 +107,14 @@ Fonts: Plus Jakarta Sans ExtraBold (XB) / Bold / SemiBold. Ink: primary `#FFFFFF
   | 57 | title | 52 | XB 40, primary, one line, ellipsis, vertically centred |
   | 121 | body | 80 (2 lines reserved) | SemiBold 24, secondary, line gap 4, top |
   | 228 | cards | 222 | (absent with no card; the rows below move up 258) |
-  | 486 | buttons | 72 | left-aligned at x 57, 18 apart |
+  | 486 | buttons | 72 | the row centred in the panel (snapped down to 3; T83, 2026-12-10), 18 apart |
   | 573 | status | 60 (2 lines, always reserved) | SemiBold 22, caption ink, line gap 2, top |
 - **Title**: the movie's title, or "<Series> · S1 E2" for an episode.
 - **Body** (our words, never the API's `error.message`):
   - 403: "Scan a code with your phone to pay on mysda.itulix.com, then choose Check payment."
   - 401: "Already paid, or have the Movies pass? Log in with that account. Or scan a code
-    with your phone to pay on mysda.itulix.com."
+    with your phone to pay on mysda.itulix.com." With no pass offered (see "No price tag,
+    no pass" below): "Already paid? Log in with that account. Or scan a code ...".
   - no card could be drawn: "scan a code with your phone to pay on mysda.itulix.com"
     becomes "pay for it on mysda.itulix.com" (403: "Pay for it on mysda.itulix.com, then
     choose Check payment.").
@@ -134,13 +135,20 @@ Fonts: Plus Jakarta Sans ExtraBold (XB) / Bold / SemiBold. Ink: primary `#FFFFFF
      movie" / "Buy the series", title the price ("$4.99", "$10"; no thousands separator:
      "$1234.50"), body the URL without
      "https://" ("mysda.itulix.com/buy/films/<slug>").
-  2. When `pass_url` is valid: kicker "Movies pass", title "$10/month" (from
+  2. When `pass_url` is valid AND the pass is offered: kicker "Movies pass", title "$10/month" (from
      `pass_price_cents`; "Monthly" when absent), body "Every paid movie and series ·
      mysda.itulix.com/buy/pass".
-  3. Only when there is no `pass_url` AND card 1 was not drawn, but a buy URL exists:
+  3. Only when there is no `pass_url` (or no pass is offered) AND card 1 was not drawn, but a buy URL exists:
      kicker "Buy on mySDAtv", title "Scan to buy", body the short URL (the item's buy page
      sells the pass too).
-  A pass-only item (price null) therefore shows ONE card, the pass. Only
+  A pass-only item (price null) therefore shows ONE card: the pass, or card 3 when no pass
+  is offered.
+  **No price tag, no pass** (owner 2026-12-10, T80 Flutter TVs, T83 Roku): the pass is
+  offered only while a loaded movie or series is PAID with its own `price_cents` > 0 (the
+  card's price tag; episodes never carry one), or while the lists are not read in full
+  (loading, or a list failed: it may hold a priced title). Roku: `offersPass()` in
+  `ScScene.brs`; it reads every page of both lists before deciding, up to the loader's cap
+  of 10 pages x 50 (a priced title past item 500 would not count; T83 review C1). Only
   `https://mysda.itulix.com/<plain path>` values of at most 160 characters become codes.
 - **Buttons** (pills: Bold 26, 72 high, side padding 34 each side of the text, corner
   radius 35 at rest and focused (the focused plate is 80 high, so not fully round); at rest
@@ -171,7 +179,7 @@ Fonts: Plus Jakarta Sans ExtraBold (XB) / Bold / SemiBold. Ink: primary `#FFFFFF
   item.
 
 States around the popup (Roku's standard dialog: panel 860 wide, XB 40 title, SemiBold 24
-body, pills):
+body, pills, the button row centred in the panel - T83 2026-12-10):
 - While `/play` answers on open: "Opening <title>…" / "Checking that this film (this
   episode) is yours to watch." [Cancel]. Cancel or Back drops the answer when it comes.
 - 404: "This isn't available" / "It may have been taken down. Try another one." [OK]

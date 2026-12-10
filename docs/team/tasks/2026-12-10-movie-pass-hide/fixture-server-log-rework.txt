@@ -1,0 +1,14 @@
+fixture server on :8787
+19:22:28 GET /fx/state -> 200
+19:22:35 GET /api/public/films?per_page=50&page=1 -> 200
+19:22:35 GET /api/public/series?per_page=50&page=1 -> 200
+19:22:58 GET /fx/poster/series4.png -> 200
+19:22:58 GET /fx/poster/series3.png -> 200
+19:22:58 GET /fx/poster/series1.png -> 200
+19:22:58 GET /fx/poster/series2.png -> 200
+19:22:58 GET /fx/poster/film4.png -> 200
+19:22:58 GET /fx/poster/film5.png -> 200
+19:22:58 GET /fx/poster/film6.png -> 200
+19:22:58 GET /fx/poster/film1.png -> 200
+19:22:58 GET /fx/poster/film2.png -> 200
+19:22:58 GET /fx/poster/film3.png -> 200

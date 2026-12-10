@@ -5,7 +5,7 @@
 ' 860 x 672 with one (centred), 860 x 414 with none (no card band); side
 ' padding 57, top 57, bottom 39. Rows: title y 57 (52 high, XB 40), body
 ' y 121 (80, Semi 24), cards y 228 (600 x 222, 36 apart), buttons y 486
-' (ScPill 72 high, 18 apart, left), status y 573 (60, Semi 22). The contract
+' (ScPill 72 high, 18 apart, centred: T83), status y 573 (60, Semi 22). The contract
 ' doc (mysdatv-api-1-5-contract, "Buy popup") carries the same numbers.
 ' ============================================================================
 
@@ -98,7 +98,10 @@ sub onSpec()
         m.pills.push(p)
     end for
     by = cy + band
-    m.buttonsGroup.translation = [pad, by]
+    ' The row is centred in the panel, snapped like the cards (owner
+    ' 2026-12-10, T83).
+    btnW = bx - 18
+    m.buttonsGroup.translation = [pad + (inner - btnW) \ 2 \ 3 * 3, by]
     ' The status line has its own row under the buttons, the panel's full
     ' width, kept even when empty: a check changes its words, never the
     ' panel's size.

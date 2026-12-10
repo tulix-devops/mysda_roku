@@ -11,7 +11,8 @@
     body    what to do (one or two lines)
     cards   one or two ScQrCards side by side, the code drawn on the device:
             "Buy this movie" / "Buy the series" + its price (only when it is
-            sold alone), and "Movies pass" + "$10/month"
+            sold alone), and "Movies pass" + "$10/month" (only while some
+            movie or series has a price tag, T83; else "Buy on mySDAtv")
     buttons "Check payment" | "Not now"  (403)
             "Log in" | "Not now"         (401)
     status  under the buttons, its own row (kept when empty)
